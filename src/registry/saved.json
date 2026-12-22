@@ -1,0 +1,1503 @@
+{
+ "savedOn": "2026-12-22",
+ "query": {
+  "condition": "Migraine",
+  "place": "Italy"
+ },
+ "total": 26,
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05903027",
+     "briefTitle": "Gepant treAtments: EffectIveNess and tolERability (GAINER)",
+     "officialTitle": "Effectiveness and Tolerability of Rimegepant as Acute Migraine Treatment: a Prospective, Multicentric, Cohort Study (GAINER)"
+    },
+    "statusModule": {
+     "lastUpdatePostDateStruct": {
+      "date": "2026-01-21",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "University of Florence",
+      "class": "OTHER"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "The purpose of this prospective and multicentric study is to evaluate the effectiveness and tolerability of rimegepant as acute migraine treatment in a cohort of episodic or chronic migraine patients."
+    },
+    "designModule": {
+     "studyType": "OBSERVATIONAL",
+     "patientRegistry": false,
+     "designInfo": {
+      "observationalModel": "CASE_ONLY",
+      "timePerspective": "PROSPECTIVE"
+     },
+     "enrollmentInfo": {
+      "count": 100,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "Episodic migraine",
+       "description": "Patients affected by an episodic pattern migraine(\\< 15 monthly headache days) with or without aura according to ICHD-III criteria.",
+       "interventionNames": [
+        "Drug: Rimegepant 75 MG Disintegrating Oral Tablet"
+       ]
+      },
+      {
+       "label": "Chronic migraine",
+       "description": "Patients affected by chronic migraine according to ICHD-III criteria.",
+       "interventionNames": [
+        "Drug: Rimegepant 75 MG Disintegrating Oral Tablet"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Rimegepant 75 MG Disintegrating Oral Tablet",
+       "description": "Patients using Rimegepant 75 mg orally disintegrating tablet to treat acute migraine attacks",
+       "armGroupLabels": [
+        "Chronic migraine",
+        "Episodic migraine"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Headache pain freedom at 2 hours post-dose during the first attack"
+      },
+      {
+       "measure": "Occurrence of treatment-emergent adverse events"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Diagnosis of migraine without aura, migraine with aura, or chronic migraine according to the 3rd edition of the International Classification of Headache Disorder (ICHD-III).\n* At least 3 MMDs\n* Good compliance to study procedures\n* Availability of headache diary at least of the preceding months before enrollment\n\nExclusion Criteria:\n\n* Subjects with contraindications for use of gepants;\n* Concomitant diagnosis of medical diseases and/or comorbidities that, in the Investigator's opinion might interfere with study assessments;\n* medical comorbidities that could interfere with study results;\n* Pregnancy and breastfeeding.",
+     "healthyVolunteers": false,
+     "sex": "ALL",
+     "minimumAge": "18 Years",
+     "stdAges": [
+      "ADULT",
+      "OLDER_ADULT"
+     ],
+     "studyPopulation": "Multicentric study on patients attending the outpatient clinic of Italian Headache centres who meet criteria for Rimegepant use for acute migraine treatments.",
+     "samplingMethod": "NON_PROBABILITY_SAMPLE"
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [],
+     "locations": [
+      {
+       "facility": "SOD Centro Cefalee e Farmacologia Clinica, AOU Careggi",
+       "city": "Florence",
+       "state": "",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "IRCCS National Neurological Institute \"C. Mondino\" Foundation",
+       "city": "Pavia",
+       "state": "",
+       "country": "Italy",
+       "status": "RECRUITING"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06810505",
+     "briefTitle": "A Study of Oral Atogepant Tablets to Assess Adverse Events and Change in Disease Activity To Prevent Migraine in Participants Aged 12 to 17 Years",
+     "officialTitle": "A Phase 3, Multicenter, 12-Week, Double Blind, Placebo-Controlled Study to Evaluate the Safety and Efficacy of Atogepant for the Preventive Treatment of Chronic Migraine in Pediatric Subjects 12 to 17 Years of Age"
+    },
+    "statusModule": {
+     "lastUpdatePostDateStruct": {
+      "date": "2026-10-09",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "AbbVie",
+      "class": "INDUSTRY"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "Migraine is a disease that most often causes moderate to severe headache on one side of the head. A migraine attack is a headache that may be accompanied by throbbing, nausea, vomiting, sensitivity to light and sound, or other symptoms. The goals of the study are to evaluate adverse events and how well treatment of atogepant works compared to placebo (looks like the study treatment but contains no medicine) in preventing chronic migraine in participants between 12 and 17 years of age.\n\nAtogepant is a medicine currently approved in the United States and Europe for the preventive treatment of migraine in adult patients with migraine and is being studied for the preventative treatment of chronic migraine in participants between the ages of 12 and 17 years. Participants will be randomly assigned to one of the 2 groups to be treated with either atogepant or placebo. This study is double-blinded, which means that neither the patients nor the study doctors know who is given which study treatment. Approximately 420 participants 12 to 17 years of age with chronic migraine will be enrolled at approximately 70 sites across the world.\n\nParticipants will receive oral tablets of atogepant or placebo once daily for 12 weeks and will be followed for 4 weeks.\n\nParticipants will attend regular visits during the study at a hospital or clinic and the effects of treatment will be checked by completion of a daily diary, medical assessments, blood tests, checking for side effects, and completing questionnaires."
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "designInfo": {
+      "allocation": "RANDOMIZED",
+      "interventionModel": "PARALLEL",
+      "primaryPurpose": "TREATMENT",
+      "maskingInfo": {
+       "masking": "QUADRUPLE",
+       "whoMasked": [
+        "PARTICIPANT",
+        "CARE_PROVIDER",
+        "INVESTIGATOR",
+        "OUTCOMES_ASSESSOR"
+       ]
+      }
+     },
+     "enrollmentInfo": {
+      "count": 420,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "Atogepant",
+       "type": "EXPERIMENTAL",
+       "description": "Participants will receive atogepant once daily for 12 weeks.",
+       "interventionNames": [
+        "Drug: Atogepant"
+       ]
+      },
+      {
+       "label": "Placebo for Atogepant",
+       "type": "PLACEBO_COMPARATOR",
+       "description": "Participants will receive placebo for atogepant once daily for 12 weeks.",
+       "interventionNames": [
+        "Drug: Placebo for Atogepant"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Atogepant",
+       "description": "Oral tablet",
+       "armGroupLabels": [
+        "Atogepant"
+       ],
+       "otherNames": [
+        "Qulipta",
+        "Aquipta"
+       ]
+      },
+      {
+       "type": "DRUG",
+       "name": "Placebo for Atogepant",
+       "description": "Oral tablet",
+       "armGroupLabels": [
+        "Placebo for Atogepant"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Number of Participants Experiencing Adverse Events (AEs)"
+      },
+      {
+       "measure": "Change From Baseline in Mean Monthly Migraine Days"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* History of chronic migraine with or without aura consistent with a diagnosis according to the International Classification of Headache Disorders, 3rd Edition (ICHD-3) (2018) for at least 6 months as of Visit 1.\n* During the last 28 days of the screening/baseline period, and as per eDiary:\n\n  * Participant must have completed the eDiary for a minimum of 20 out of 28 days.\n  * Participant has \\>= 15 headache days.\n  * Participant has \\>= 8 migraine days.\n\nExclusion Criteria:\n\n* Clinically significant hypertension per investigator's judgment.\n* History of any clinically significant hematologic, endocrine, pulmonary, renal, hepatic, gastrointestinal, cardiovascular or neurologic disease.",
+     "healthyVolunteers": false,
+     "sex": "ALL",
+     "minimumAge": "12 Years",
+     "maximumAge": "17 Years",
+     "stdAges": [
+      "CHILD"
+     ]
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [],
+     "locations": [
+      {
+       "facility": "Fondazione IRCCS Istituto Neurologico Carlo Besta /ID# 270756",
+       "city": "Milan",
+       "state": "Milano",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "Ospedale Pediatrico Bambino Gesu /ID# 270759",
+       "city": "Rome",
+       "state": "Roma",
+       "country": "Italy",
+       "status": "RECRUITING"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06641466",
+     "briefTitle": "A Study to Learn About the Study Medicine Called Rimegepant in Women When Used for Intermittent Prevention of Menstrual Migraine",
+     "officialTitle": "AN INTERVENTIONAL EFFICACY AND SAFETY, PHASE 3, DOUBLE-BLIND, PARALLEL GROUP STUDY TO INVESTIGATE INTERMITTENT PREVENTION OF MENSTRUAL MIGRAINE WITH RIMEGEPANT COMPARED WITH PLACEBO IN WOMEN PARTICIPANTS 18 TO 45 YEARS OF AGE"
+    },
+    "statusModule": {
+     "lastUpdatePostDateStruct": {
+      "date": "2026-07-09",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "The purpose of this study is to evaluate the efficacy and safety of rimegepant when administered during the peri-menstrual period (PMP) for intermittent prevention of migraine in women who experience menstrual migraine attacks."
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "designInfo": {
+      "allocation": "RANDOMIZED",
+      "interventionModel": "SINGLE_GROUP",
+      "primaryPurpose": "PREVENTION",
+      "maskingInfo": {
+       "masking": "QUADRUPLE",
+       "whoMasked": [
+        "PARTICIPANT",
+        "CARE_PROVIDER",
+        "INVESTIGATOR",
+        "OUTCOMES_ASSESSOR"
+       ]
+      }
+     },
+     "enrollmentInfo": {
+      "count": 723,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "Rimegepant 75 mg Orally Disintegrating Tablet (ODT) 7-Day Dosing",
+       "type": "EXPERIMENTAL",
+       "interventionNames": [
+        "Drug: Rimegepant"
+       ]
+      },
+      {
+       "label": "Rimegepant 75 mg Orally Disintegrating Tablet (ODT) Acute Treatment Dosing",
+       "type": "EXPERIMENTAL",
+       "interventionNames": [
+        "Drug: Rimegepant"
+       ]
+      },
+      {
+       "label": "Placebo",
+       "type": "PLACEBO_COMPARATOR",
+       "interventionNames": [
+        "Drug: Placebo Comparator"
+       ]
+      },
+      {
+       "label": "Standard of Care",
+       "type": "ACTIVE_COMPARATOR",
+       "interventionNames": [
+        "Drug: Standard of Care"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Rimegepant",
+       "description": "Rimegepant 75 mg ODT for 7 days",
+       "armGroupLabels": [
+        "Rimegepant 75 mg Orally Disintegrating Tablet (ODT) 7-Day Dosing"
+       ]
+      },
+      {
+       "type": "DRUG",
+       "name": "Placebo Comparator",
+       "description": "Matching placebo oral disintegrating tablets for 7 days",
+       "armGroupLabels": [
+        "Placebo"
+       ]
+      },
+      {
+       "type": "DRUG",
+       "name": "Standard of Care",
+       "description": "Standard of care for acute treatment as needed",
+       "armGroupLabels": [
+        "Standard of Care"
+       ]
+      },
+      {
+       "type": "DRUG",
+       "name": "Rimegepant",
+       "description": "Rimegepant 75 mg ODT for acute treatment as needed",
+       "armGroupLabels": [
+        "Rimegepant 75 mg Orally Disintegrating Tablet (ODT) Acute Treatment Dosing"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Mean change from the Observation Period in number of migraine days per 5-day perimenstrual period across each cycle of the Double-Blind Treatment Phase"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n1. Participant has regular menstrual cycles ≥24 days and ≤34 days\n2. A minimum 1-year history of migraine (with or without aura) consistent with a diagnosis according to the International Classification of Headache Disorders, 3rd Edition\n3. A history of menstrual migraine attacks of at least 3 months\n4. Participant reported history of experiencing at least 1 migraine attack during the perimenstrual period in at least 2 out of 3 menstrual cycles immediately prior to screening.\n5. If the participant is receiving a permitted background continuous prophylactic migraine medication, the medication dose must be stable for at least 3 months prior to the Screening visit and, the dose is not expected to change during the course of the study\n\nExclusion Criteria:\n\n1. Greater than 6 migraine days per month that are outside of the perimenstrual period in the 3 months prior to Screening\n2. A diagnosis of chronic migraine or a history of more than 14 headache days per month on average, in the 3 months prior to Screening\n3. History of retinal migraine, basilar migraine or hemiplegic migraine\n4. Current diagnosis of schizophrenia, bipolar, or borderline personality disorder\n5. Other pain syndromes (eg, fibromyalgia, complex regional pain syndrome), or significant neurological disorders (other than migraine), or other medical conditions (including endocrine and gynecological eg, severe dysmenorrhea",
+     "healthyVolunteers": false,
+     "sex": "FEMALE",
+     "genderBased": true,
+     "minimumAge": "18 Years",
+     "maximumAge": "45 Years",
+     "stdAges": [
+      "ADULT"
+     ]
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [
+      {
+       "name": "Pfizer CT.gov Call Center",
+       "role": "CONTACT",
+       "phone": "1-800-718-1021",
+       "email": "ClinicalTrials.gov_Inquiries@pfizer.com"
+      }
+     ],
+     "locations": [
+      {
+       "facility": "Ospedale Civile SS. Nicola e Filippo Avezzano Pronto Soccorso",
+       "city": "Avezzano",
+       "state": "L'aquila",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "Fondazione Policlinico Universitario Campus Biomedico",
+       "city": "Rome",
+       "state": "Lazio",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "Ospedale Bellaria- Azienda USL di Bologna",
+       "city": "Bologna",
+       "state": "",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "Azienda Ospedaliera Universitaria Careggi",
+       "city": "Florence",
+       "state": "",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "Ospedale San Raffaele",
+       "city": "Milan",
+       "state": "",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "Fondazione Istituto Neurologico C. Mondino",
+       "city": "Pavia",
+       "state": "",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "IRCCS San Raffaele Roma",
+       "city": "Roma",
+       "state": "",
+       "country": "Italy",
+       "status": "RECRUITING"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07720765",
+     "briefTitle": "Optical Coherence Tomography in Neurological Practice: Utility and Applicability Across Neurological Diseases (OCt.IN.N)",
+     "officialTitle": "A National, Monocentric, Prospective Cohort Study to Evaluate the Utility and Applicability of Optical Coherence Tomography in Neurological Clinical Practice"
+    },
+    "statusModule": {
+     "lastUpdatePostDateStruct": {
+      "date": "2026-07-22",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "IRCCS San Raffaele",
+      "class": "OTHER"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "OCt.IN.N is a national, monocentric, prospective, observational cohort study evaluating the utility and applicability of Optical Coherence Tomography (OCT) in the diagnostic workup and longitudinal monitoring of neurological diseases.\n\n840 patients with Central Nervous System neurological diseases (Multiple Sclerosis, Alzheimer's disease, Parkinson's disease, migraine/headache) and 210 age-matched healthy controls will undergo OCT examination at baseline and at 6, 12, 18, and 24 months of follow-up at IRCCS San Raffaele Hospital, Milan, Italy.\n\nOCT is a non-invasive, rapid, and reproducible technique that automatically measures the thickness of individual retinal layers. Retinal layer thicknesses and their longitudinal changes will be correlated with established clinical scales, neuroimaging, and biological markers used in routine neurological practice."
+    },
+    "designModule": {
+     "studyType": "OBSERVATIONAL",
+     "patientRegistry": false,
+     "designInfo": {
+      "observationalModel": "CASE_CONTROL",
+      "timePerspective": "PROSPECTIVE"
+     },
+     "enrollmentInfo": {
+      "count": 1050,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "Multiple Sclerosis patients",
+       "description": "210 patients with a diagnosis of Multiple Sclerosis according to current diagnostic criteria, stratified into three age subgroups (20-40, 40-60, and over 60 years, 70 per subgroup). Undergo OCT at baseline and follow-up visits at 6, 12, 18, and/or 24 months, alongside standard clinical assessments including EDSS.",
+       "interventionNames": [
+        "Device: Optical Coherence Tomography (OCT) - Heidelberg SPECTRALIS HRA+OCT"
+       ]
+      },
+      {
+       "label": "Alzheimer's disease patients",
+       "description": "210 patients with a diagnosis of Alzheimer's disease according to current diagnostic criteria, stratified into three age subgroups (70 per subgroup). Undergo OCT at baseline and follow-up visits alongside standard neuropsychological assessments, brain MRI, PET, and CSF biomarkers as part of routine clinical care.",
+       "interventionNames": [
+        "Device: Optical Coherence Tomography (OCT) - Heidelberg SPECTRALIS HRA+OCT"
+       ]
+      },
+      {
+       "label": "Parkinson's disease patients",
+       "description": "210 patients with a diagnosis of Parkinson's disease according to current diagnostic criteria, stratified into three age subgroups (70 per subgroup). Undergo OCT at baseline and follow-up visits alongside standard clinical assessments including UPDRS.",
+       "interventionNames": [
+        "Device: Optical Coherence Tomography (OCT) - Heidelberg SPECTRALIS HRA+OCT"
+       ]
+      },
+      {
+       "label": "Migraine and headache patients",
+       "description": "210 patients with a diagnosis of migraine or headache according to current diagnostic criteria, stratified into three age subgroups (70 per subgroup). Undergo OCT at baseline and follow-up visits alongside standard clinical assessments.",
+       "interventionNames": [
+        "Device: Optical Coherence Tomography (OCT) - Heidelberg SPECTRALIS HRA+OCT"
+       ]
+      },
+      {
+       "label": "Healthy Controls",
+       "description": "210 healthy subjects without neurological disease, age-matched to patients, stratified into three age subgroups (20-40, 40-60, and over 60 years, 70 per subgroup). Recruited primarily from medical students, colleagues, and relatives of patients. Undergo OCT at baseline and follow-up visits.",
+       "interventionNames": [
+        "Device: Optical Coherence Tomography (OCT) - Heidelberg SPECTRALIS HRA+OCT"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "DEVICE",
+       "name": "Optical Coherence Tomography (OCT) - Heidelberg SPECTRALIS HRA+OCT",
+       "description": "Spectral-domain Optical Coherence Tomography (OCT) performed using the Heidelberg SPECTRALIS HRA+OCT device (Class IIa CE-marked medical device). The procedure is non-invasive: the patient sits in front of the device and is asked to fix a target (light or cross) through a lens. No drugs or contrast agents are administered. OCT automatically acquires images of the macular region (where GCL and IPL are most represented) and the optic nerve head region (where RNFL is most represented), providing automated measurements of the thickness of individual retinal layers.\n\nOCT is performed at baseline and at follow-up visits at 6, 12, 18, and/or 24 months. Ophthalmological evaluation may be performed at the investigators' discretion if OCT images, clinical symptoms, or medical history suggest concurrent ocular pathology. Patients with a known diagnosis of epilepsy or history of epileptic seizures will not undergo specific imaging modes using clearly visible light sources (MultiColor, FA, BAF).",
+       "armGroupLabels": [
+        "Alzheimer's disease patients",
+        "Healthy Controls",
+        "Migraine and headache patients",
+        "Multiple Sclerosis patients",
+        "Parkinson's disease patients"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Annual rate of peripapillary RNFL thinning in patients with Multiple Sclerosis vs healthy controls"
+      },
+      {
+       "measure": "Annual rate of peripapillary RNFL thinning in patients with Alzheimer's Disease vs healthy controls"
+      },
+      {
+       "measure": "Annual rate of peripapillary RNFL thinning in patients with Parkinson's Disease vs healthy controls"
+      },
+      {
+       "measure": "Annual rate of macular GCL thinning in patients with Multiple Sclerosis disease vs healthy controls"
+      },
+      {
+       "measure": "Annual rate of macular GCL thinning in patients with Alzheimer's Disease vs healthy controls"
+      },
+      {
+       "measure": "Annual rate of macular GCL thinning in patients with Parkinson's Disease vs healthy controls"
+      },
+      {
+       "measure": "Annual rate of macular IPL thinning in patients with Multiple Sclerosis vs healthy controls"
+      },
+      {
+       "measure": "Annual rate of macular IPL thinning in patients with Alzheimer's Disease vs healthy controls"
+      },
+      {
+       "measure": "Annual rate of macular IPL thinning in patients with Parkinson's Disease vs healthy controls"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria for neurological patients:\n\n1. Diagnosis of a Central Nervous System neurological disease (inflammatory diseases such as Multiple Sclerosis; neurodegenerative diseases such as Alzheimer's disease and Parkinson's disease; migraine/headache) according to currently accepted diagnostic criteria for each condition.\n2. Age greater than 18 years.\n3. Signed informed consent to study participation.\n4. Willingness and ability to undergo all study visits and procedures.\n\nInclusion Criteria for healthy controls:\n\n1. Absence of neurological disease.\n2. Age greater than 18 years.\n3. Signed informed consent to study participation.\n4. Willingness and ability to undergo all study visits and procedures.\n\nExclusion Criteria for neurological patients:\n\n1. Refusal to participate or withdrawal of informed consent.\n2. Known or confirmed ocular pathology identified during examination (ophthalmological evaluation may be requested at the investigators' discretion).\n3. Inability to understand instructions given by investigators.\n4. Presence of any condition that, in the investigators' opinion, renders the subject unsuitable for the study.\n5. For specific imaging modes using clearly visible light sources (MultiColor, FA, BAF): diagnosis of epilepsy or history of previous epileptic seizures.\n\nExclusion Criteria for healthy controls:\n\n1. Refusal to participate or withdrawal of informed consent.\n2. Known or confirmed ocular pathology identified during examination.\n3. Inability to understand instructions given by investigators.\n4. Presence of any condition that, in the investigators' opinion, renders the subject unsuitable for the study.",
+     "healthyVolunteers": true,
+     "sex": "ALL",
+     "minimumAge": "18 Years",
+     "stdAges": [
+      "ADULT",
+      "OLDER_ADULT"
+     ],
+     "studyPopulation": "Adult patients with a diagnosis of a Central Nervous System neurological disease (Multiple Sclerosis; Alzheimer's disease; Parkinson's disease; migraine/headache) recruited from the neurology outpatient clinics and inpatient wards of IRCCS San Raffaele Hospital, Milan, Italy. Healthy controls recruited primarily from medical students, colleagues, and relatives of patients.",
+     "samplingMethod": "NON_PROBABILITY_SAMPLE"
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [],
+     "locations": [
+      {
+       "facility": "IRCCS Ospedale San Raffaele - Neurology and Neurophysiology Unit",
+       "city": "Milan",
+       "state": "Milano",
+       "country": "Italy",
+       "status": "RECRUITING"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07268768",
+     "briefTitle": "PERSONOLOGICAL STRUCTURE, COGNITIVE FUNCTIONS AND CENTRAL SENSITIZATION IN HEADACHE",
+     "officialTitle": "Personological Structure, Cognitive Functions and Central Sensitization in Headache: Obstacles and Resources in the Treatment of Chronic and Episodic Headache."
+    },
+    "statusModule": {
+     "lastUpdatePostDateStruct": {
+      "date": "2025-12-08",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "IRCCS Centro Neurolesi Bonino Pulejo",
+      "class": "OTHER"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "Headache, in its episodic and chronic forms, cannot be considered solely as an isolated neurological symptom, but as a complex condition of a bio-psycho-social nature. While in the episodic form the painful episodes occur intermittently and have a variable impact on daily life, in the chronic form the disease evolves towards persistent pain, with more significant consequences on personal, social and work functioning. The following study protocol aims to investigate in an integrated manner the neurological, cognitive and psychological mechanisms involved in headache, with particular attention to the differences between episodic and chronic forms. The main objective is to assess the neuropsychological profiles and pain response of patients, monitoring their evolution over a period of approximately six months, considering the impact of central sensitisation, personality structure and any psychopathological comorbidities on pain management and treatment adherence. The protocol adopts a multidimensional approach aimed at optimising therapeutic efficacy and improving patients' quality of life, preventing progression to chronicity."
+    },
+    "designModule": {
+     "studyType": "OBSERVATIONAL",
+     "patientRegistry": false,
+     "designInfo": {
+      "observationalModel": "COHORT",
+      "timePerspective": "PROSPECTIVE"
+     },
+     "enrollmentInfo": {
+      "count": 64,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "Chronic headache",
+       "description": "Patients suffering from chronic headache",
+       "interventionNames": [
+        "Other: Neuropsychological assessment"
+       ]
+      },
+      {
+       "label": "Episodic headache",
+       "description": "Patients suffering from episodic headache",
+       "interventionNames": [
+        "Other: Neuropsychological assessment"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Neuropsychological assessment",
+       "description": "Standardized and ad hoc test battery for comprehensive neuropsychological assessment",
+       "armGroupLabels": [
+        "Chronic headache",
+        "Episodic headache"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Neuropsychological assessment"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Age between 18 and 60 years;\n* Diagnosis of chronic or episodic headache;\n* Patients attending the Headache Outpatient Clinic.\n\nExclusion Criteria:\n\n* Presence of severe psychiatric and neurological disorders;\n* Presence of oncological diseases in terminal stage",
+     "healthyVolunteers": false,
+     "sex": "ALL",
+     "minimumAge": "18 Years",
+     "maximumAge": "60 Years",
+     "stdAges": [
+      "ADULT"
+     ],
+     "studyPopulation": "The target population consists of adult patients with a diagnosis of chronic or episodic headache referring to the Headache Outpatient Clinic. Sample size was calculated using G\\*Power 3.1, taking as reference the primary objective of comparing the evolution (baseline vs T1) of main clinical-neuropsychological outcomes between chronic and episodic headache groups. The primary test was modeled as a repeated-measures ANOVA on the group×time interaction (two groups, two measurements), analogous to the interaction component of a linear mixed model.\n\nWith a significance level α = 0.05, statistical power 1-β = 0.90, intra-subject correlation r = 0.60 and two measurements, assuming an interaction effect size f = 0.20 and nonsphericity correction ε = 1, the minimum required sample size is N = 56 subjects (28 per group). Taking into account an expected dropout rate of 15%, the required enrollment was increased to N = 64 participants (32 per group), in order to preserve the planned power for the p",
+     "samplingMethod": "NON_PROBABILITY_SAMPLE"
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [],
+     "locations": [
+      {
+       "facility": "Irccs Centro Neurolesi Bonino Pulejo",
+       "city": "Messina",
+       "state": "Sicily",
+       "country": "Italy",
+       "status": "RECRUITING"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05156398",
+     "briefTitle": "Efficacy and Safety Study of Rimegepant for the Preventative Treatment of Migraine in Pediatric Subjects",
+     "officialTitle": "A Phase 3, Randomized, Double-blind, Placebo-controlled Study to Evaluate the Efficacy and Safety of Rimegepant in Migraine Prevention in Children and Adolescents ≥ 6 to <18 Years of Age"
+    },
+    "statusModule": {
+     "lastUpdatePostDateStruct": {
+      "date": "2026-12-07",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "The purpose of this study is to compare the efficacy and safety of rimegepant to placebo as a preventative treatment for migraine in children and adolescents ≥ 6 to \\<18 years with episodic migraine."
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "designInfo": {
+      "allocation": "RANDOMIZED",
+      "interventionModel": "SEQUENTIAL",
+      "primaryPurpose": "PREVENTION",
+      "maskingInfo": {
+       "masking": "QUADRUPLE",
+       "whoMasked": [
+        "PARTICIPANT",
+        "CARE_PROVIDER",
+        "INVESTIGATOR",
+        "OUTCOMES_ASSESSOR"
+       ]
+      }
+     },
+     "enrollmentInfo": {
+      "count": 640,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "Rimegepant / BHV3000",
+       "type": "ACTIVE_COMPARATOR",
+       "description": "Rimegepant 75mg or 50mg (2 X 25mg) ODT",
+       "interventionNames": [
+        "Drug: Rimegepant"
+       ]
+      },
+      {
+       "label": "Matching Placebo",
+       "type": "PLACEBO_COMPARATOR",
+       "description": "Matching placebo 75mg or 50mg (2 X 25mg) ODT",
+       "interventionNames": [
+        "Drug: Placebo"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Rimegepant",
+       "description": "Rimegepant 75mg or 50mg (2 X 25mg) ODT",
+       "armGroupLabels": [
+        "Rimegepant / BHV3000"
+       ],
+       "otherNames": [
+        "BHV3000"
+       ]
+      },
+      {
+       "type": "DRUG",
+       "name": "Placebo",
+       "description": "Matching placebo 75mg or 50mg (2 X 25mg) ODT",
+       "armGroupLabels": [
+        "Matching Placebo"
+       ],
+       "otherNames": [
+        "Matching Placebo"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Change from baseline in the mean number of migraine days per month as measured over the 12-week double-blind phase of the study in adolescents with episodic migraine"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n1. Subject has at least a 6 month history of migraine (with or without aura) and including the following:\n\n   1. 14 or less headache days per month during the 3 month period prior to the Screening Visit\n   2. 6 or more migraine days during the Observation Period\n   3. 14 or less headache days during the Observation Period\n   4. Pediatric Migraine Disability Assessment Scale (PedMIDAS) Disability Score of \\>10 to ≤50, indicating mild (score of 11 to 30) or moderate (score of 31 to 50) disruption in daily activities, as assessed at the Baseline (Randomization) Visit\n   5. Ability to verbally distinguish migraine attacks from tension/cluster or other types of headaches\n   6. Migraine attacks, on average, lasting 4 - 72 hours if untreated\n   7. Subjects on prophylactic migraine medication are permitted to remain on therapy if the dose has been stable for at least 3 months (12 weeks) prior to the Screening Phase, and the dose is not expected to change during the course of the study. 2) Male and female subjects ≥ 6 to \\<18 years; subjects must be less than 18 at the time of signing assent / consent.\n\n      3)Subjects must have a weight of ≥40 kg (child cohort requirement ≥15 kg) at the Screening Visit.\n\nExclusion Criteria:\n\n1. Subjects with a history of basilar migraine, cluster headaches, or hemiplegic migraine\n2. The subject has a continuous migraine (defined as an unrelenting headache) within 1 month prior to Screening Visit.\n3. The subject has a history or diagnosis of complications of migraine\n4. The subject has a confounding and clinically significant pain syndrome that may interfere with the subject's ability to participate in this study.\n5. The subject has any current psychiatric condition that is uncontrolled and/or untreated for a minimum of 6 months prior to the Screening Visit. Subjects with a lifetime history of psychosis and/or mania are excluded.\n6. History of suicidal behavior or the subject is at risk of self-harm or harm to others.\n7. History of major psychiatric disorder.\n8. The subject has a current diagnosis or history of substance abuse\n9. The subject has a history of moderate or severe head trauma or other neurological disorder (including seizure disorder) or systemic medical disease that is, in the investigator's opinion, likely to affect central nervous system functioning.",
+     "healthyVolunteers": false,
+     "sex": "ALL",
+     "minimumAge": "6 Years",
+     "maximumAge": "17 Years",
+     "stdAges": [
+      "CHILD"
+     ]
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [
+      {
+       "name": "Pfizer Pfizer CT.gov Call Center",
+       "role": "CONTACT",
+       "phone": "1-800-718-1021",
+       "email": "ClinicalTrials.gov_Inquiries@pfizer.com"
+      }
+     ],
+     "locations": [
+      {
+       "facility": "UOSVD Centro Epilessia ed EEG dellEta Evolutiva",
+       "city": "Bari",
+       "state": "BARI / Puglia",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "Sapienza Universita di Roma Polo Pontino - ICOT, Headache clinic",
+       "city": "Latina",
+       "state": "Latina/lazio",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "IRCCS San Raffaele",
+       "city": "Rome",
+       "state": "Lazio",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "Istituto Neurologico \"Carlo Besta\" Fondazione IRCCS",
+       "city": "Milan",
+       "state": "Lombardy",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "Divisione di Neurologia, Ospedale Pediatrico Bambino Gesu",
+       "city": "Rome",
+       "state": "Rome/lazio",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "ASST Spedali Civili di Brescia",
+       "city": "Brescia",
+       "state": "",
+       "country": "Italy",
+       "status": "RECRUITING"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07518069",
+     "briefTitle": "Genetic and Biohumoral Factors Involved in Menière's Disease and Their Correlation With Phenotypes",
+     "officialTitle": "Genetics and Biohumoral Factors in Menière's Disease"
+    },
+    "statusModule": {
+     "lastUpdatePostDateStruct": {
+      "date": "2026-11-17",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "IRCCS San Raffaele",
+      "class": "OTHER"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "Aim of this work was to assess the role of polymorphisms belonging to genes involved in the regulation of ionic homeostasis in Caucasian patients with Ménière Disease (MD) and compare results with a cohort of patients affected by vestibular migraine and a cohort of non vestibular subjects"
+    },
+    "designModule": {
+     "studyType": "OBSERVATIONAL",
+     "patientRegistry": true,
+     "targetDuration": "6 Months",
+     "designInfo": {
+      "observationalModel": "CASE_CONTROL",
+      "timePerspective": "PROSPECTIVE"
+     },
+     "bioSpec": {
+      "retention": "SAMPLES_WITH_DNA",
+      "description": "A blood sample for each subject will be retained"
+     },
+     "enrollmentInfo": {
+      "count": 250,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "Menière's Disease; vestibular migraine",
+       "description": "Enrolled subjects should fulfil criteria for definite Menière's Disease (group MD) or definite Vestibular Migraine (VM) according to the ongoing criteria of the Barany Society. Moreover a cohort of non vertiginous subjects will be enrolled. A signed informed consent will be obtained by all subjects. A withdrawal for blood sample will be obtained to study genetic and biohumoral factors in the 3 groups",
+       "interventionNames": [
+        "Genetic: a blood withdrawal will be obtained",
+        "Genetic: blood withdrawal"
+       ]
+      },
+      {
+       "label": "Menière's Disease (MD)",
+       "description": "To be included, subjects should fulfill definite diagnostic criteria for MD. A blood withdrawal will be obtained to assess genetic and biohumoral aspects",
+       "interventionNames": [
+        "Genetic: a blood withdrawal will be obtained",
+        "Genetic: blood withdrawal"
+       ]
+      },
+      {
+       "label": "Vestibular Migraine (VM)",
+       "description": "To be included, subjects should fulfill definite diagnostic criteria for VM. A blood withdrawal will be obtained to assess genetic and biohumoral aspects",
+       "interventionNames": [
+        "Genetic: a blood withdrawal will be obtained",
+        "Genetic: blood withdrawal"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "GENETIC",
+       "name": "a blood withdrawal will be obtained",
+       "description": "A blood withdrawal will be obtained to assess",
+       "armGroupLabels": [
+        "Menière's Disease (MD)",
+        "Menière's Disease; vestibular migraine",
+        "Vestibular Migraine (VM)"
+       ],
+       "otherNames": [
+        "Collection of phenotypes"
+       ]
+      },
+      {
+       "type": "GENETIC",
+       "name": "blood withdrawal",
+       "description": "Genetics of ionic transporters and biohumoral factors related to Meniere's Disease and differences with vestibular migraine subjects",
+       "armGroupLabels": [
+        "Menière's Disease (MD)",
+        "Menière's Disease; vestibular migraine",
+        "Vestibular Migraine (VM)"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Genetic of ionic transporters"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Patients with definite Menière's Disease according to the criteria of the Barany Society\n\nExclusion Criteria:\n\n* surgically treated before the examination or if they had undergone intratympanic therapy with steroids or gentamicin",
+     "healthyVolunteers": true,
+     "sex": "ALL",
+     "minimumAge": "18 Years",
+     "stdAges": [
+      "ADULT",
+      "OLDER_ADULT"
+     ],
+     "studyPopulation": "Patients were included if they fulfilled criteria for definite unilateral MD according to the Barany Society; in subjects enrolled before 2015 a retrospective analysis of data confirmed Barany criteria",
+     "samplingMethod": "PROBABILITY_SAMPLE"
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [],
+     "locations": [
+      {
+       "facility": "IRCCS San Raffaele",
+       "city": "Milan",
+       "state": "Italy",
+       "country": "Italy",
+       "status": "RECRUITING"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06309251",
+     "briefTitle": "Effectiveness and Impact on the Quality of Life of Ketogenic Diet in Pediatric Patients",
+     "officialTitle": "Clinical and Nutritional Effectiveness and Impact on the Quality of Life of the Ketogenic Diet in Pediatric Patients With Neurological, Genetic or Metabolic Disorders: a Multicenter Prospective Observational Study"
+    },
+    "statusModule": {
+     "lastUpdatePostDateStruct": {
+      "date": "2025-09-03",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Danone Nutricia SpA Società Benefit",
+      "class": "INDUSTRY"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "The goal of this observational study is to learn about the clinical and nutritional effectiveness of ketogenic diet (KD) in pediatric patients with genetic, neurological or metabolic conditions requiring KD.\n\nThe main question\\[s\\] it aims to answer are:\n\n* does KD support adequate growth?\n* does KD improve clinical symptoms?\n* how does KD impact quality of life? Participants will be followed up as per clinical practice"
+    },
+    "designModule": {
+     "studyType": "OBSERVATIONAL",
+     "patientRegistry": false,
+     "designInfo": {
+      "observationalModel": "COHORT",
+      "timePerspective": "PROSPECTIVE"
+     },
+     "enrollmentInfo": {
+      "count": 100,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "Patients requiring KD",
+       "description": "Pediatric patients with any disease which require a ketogenic diet (KD), i.e. metabolic or genetic disorder or neurological (congenital and acquired) diseases",
+       "interventionNames": [
+        "Other: ketogenic diet (as per clinical practice)"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "ketogenic diet (as per clinical practice)",
+       "description": "Patients recruited receive a ketogenic diet. The prescription, the type of KD protocol and the route of administration will depend, essentially, on the patient's ability and willingness to feed spontaneously and independently, as well as on compliance with the therapies set and the severity of the clinical conditions.",
+       "armGroupLabels": [
+        "Patients requiring KD"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Nutritional adequacy"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Pediatric patients (aged \\< 18 years) with drug-resistant epilepsy (fail to achieve (and maintain) seizure freedom with adequate trials of two or more antiseizure medications) or genetic, metabolic, neurological (congenital and acquired) diseases treated with ketogenic diet\n* Pediatric patients (aged \\< 18 years) with metabolic, genetic or neurological (congenital and acquired) diseases (not necessarily associated with drug-resistant epilepsy) treated with ketogenic diet; this includes the new KD indications or the administration of KD in the ICU for status epilepticus.\n\nExclusion Criteria:\n\n* Patients affected by beta-oxidation cycle disorders, systemic primary carnitine deficiency, primary dyslipidemia, pyruvate carboxylase deficiency, porphyria, mitochondrial disease, defects in ketone body metabolism (ketogenesis or ketolysis), defect in gluconeogenesis.\n* Children with type 1 diabetes\n* Parents (or caregivers) unable to guarantee adherence to the",
+     "healthyVolunteers": false,
+     "sex": "ALL",
+     "maximumAge": "18 Years",
+     "stdAges": [
+      "CHILD",
+      "ADULT"
+     ],
+     "studyPopulation": "Pediatri patients (0-18 years) affected by any disease which require a ketogenic diet (KD), i.e. metabolic or genetic disorder or neurological (congenital and acquired) diseases",
+     "samplingMethod": "NON_PROBABILITY_SAMPLE"
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [],
+     "locations": [
+      {
+       "facility": "ASST Fatebenefratelli Sacco (PO \"V. Buzzi\")",
+       "city": "Milan",
+       "state": "MI",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "Fondazione \"Istituto Neurologico Nazionale C. Mondino\"",
+       "city": "Pavia",
+       "state": "PV",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "Ospedale Pediatrico Bambino Gesù",
+       "city": "Roma",
+       "state": "RM",
+       "country": "Italy",
+       "status": "RECRUITING"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05164172",
+     "briefTitle": "A Study With Eptinezumab in Children and Adolescents (6 to 17 Years) With Chronic or Episodic Migraine",
+     "officialTitle": "Long-term, Open-label (Dose-blinded), Extension Study of Eptinezumab in Children and Adolescents With Chronic or Episodic Migraine"
+    },
+    "statusModule": {
+     "lastUpdatePostDateStruct": {
+      "date": "2026-12-16",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "H. Lundbeck A/S",
+      "class": "INDUSTRY"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "The main goal of the study is to assess the long-term safety of eptinezumab on children and adolescents ages 6 to 17 with chronic or episodic migraine."
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "designInfo": {
+      "allocation": "RANDOMIZED",
+      "interventionModel": "PARALLEL",
+      "primaryPurpose": "TREATMENT",
+      "maskingInfo": {
+       "masking": "DOUBLE",
+       "whoMasked": [
+        "PARTICIPANT",
+        "INVESTIGATOR"
+       ]
+      }
+     },
+     "enrollmentInfo": {
+      "count": 600,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "Eptinezumab 300 mg",
+       "type": "EXPERIMENTAL",
+       "description": "Participants will receive 3 intravenous (IV) infusions of eptinezumab 300 mg (weight adjusted) at Weeks 0, 12, and 24.",
+       "interventionNames": [
+        "Drug: Eptinezumab"
+       ]
+      },
+      {
+       "label": "Eptinezumab 100 mg",
+       "type": "EXPERIMENTAL",
+       "description": "Participants will receive 3 IV infusions of eptinezumab 100 mg (weight adjusted) at Weeks 0, 12, and 24.",
+       "interventionNames": [
+        "Drug: Eptinezumab"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Eptinezumab",
+       "description": "Concentrate for solution for infusion",
+       "armGroupLabels": [
+        "Eptinezumab 100 mg",
+        "Eptinezumab 300 mg"
+       ],
+       "otherNames": [
+        "Vyepti"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Number of Participants With Treatment Emergent Adverse Events"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n\\- The participant must have completed Week12 (completion) visit of either Study19356A (CM) or Study19357A (EM) immediately prior to enrolment into this OLE study.\n\nExclusion Criteria:\n\n* The participant has an adverse event or other safety concerns that are deemed related to double-blind treatment received in the lead-in study and is considered a potential safety risk by the investigator.\n* During lead-in Study19356A or Study19357A:\n* participant experienced ananaphylactic reaction or another severe and/or serious hypersensitivity reaction to the investigational medicinal product (IMP) infusion, as assessed by the investigator\n* the participant had a serum alanine aminotransferase (ALT) or aspartate aminotransferase(AST) value \\>5 times the upper limit of the reference range that was confirmed by testing \\<2 weeks later.\n* the participant had a serum ALT or AST value \\>3times the upper limit of the reference range and a serum total bilirubin value \\>2times the upper limit of the reference range.",
+     "healthyVolunteers": false,
+     "sex": "ALL",
+     "minimumAge": "6 Years",
+     "maximumAge": "17 Years",
+     "stdAges": [
+      "CHILD"
+     ]
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [],
+     "locations": [
+      {
+       "facility": "L'Azienda Ospedaliera Brotzu - Clinica di Neuropsichiatria dell'Infanzia e dell'Adolescenza - Ret...",
+       "city": "Cagliari",
+       "state": "South Sardinia",
+       "country": "Italy",
+       "status": "COMPLETED"
+      },
+      {
+       "facility": "Azienda Ospedaliero Universitaria Meyer",
+       "city": "Florence",
+       "state": "Tuscany",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "Istituto Giannina Gaslini IRCCS",
+       "city": "Genoa",
+       "state": "",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "Ospedale San Raffaele (HSR) - Heart Failure Clinic",
+       "city": "Milan",
+       "state": "",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "Fondazione I.R.C.C.S. Istituto Neurologico Carlo Besta",
+       "city": "Milan",
+       "state": "",
+       "country": "Italy",
+       "status": "COMPLETED"
+      },
+      {
+       "facility": "IRCCS Fondazione Istituto Neurologico Nazionale Casimiro Mondino",
+       "city": "Pavia",
+       "state": "",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "Azienda Ospedaliero Universitaria Pisana - Stabilimento Ospedaliero di Santa Chiara - Istituto To...",
+       "city": "Pisa",
+       "state": "",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "Ospedale Pediatrico Bambino Gesu - Gianicolo",
+       "city": "Rome",
+       "state": "",
+       "country": "Italy",
+       "status": "RECRUITING"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06409832",
+     "briefTitle": "RimegepAnt effectIvenesS and tolErability as Migraine Preventive Treatment",
+     "officialTitle": "RimegepAnt effectIvenesS and tolErability as Migraine Preventive Treatment: a Prospective, Multicentric, Cohort Study (RAISE)"
+    },
+    "statusModule": {
+     "lastUpdatePostDateStruct": {
+      "date": "2026-06-11",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "University of Florence",
+      "class": "OTHER"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "The purpose of this prospective and multicentric study is to evaluate the effectiveness and tolerability of rimegepant as preventive migraine treatment in a cohort of episodic or chronic migraine patients."
+    },
+    "designModule": {
+     "studyType": "OBSERVATIONAL",
+     "patientRegistry": true,
+     "targetDuration": "2 Years",
+     "designInfo": {
+      "observationalModel": "CASE_ONLY",
+      "timePerspective": "PROSPECTIVE"
+     },
+     "enrollmentInfo": {
+      "count": 100,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "Episodic migraine",
+       "description": "Patients affected by an episodic pattern migraine(\\< 15 monthly headache days) with or without aura according to ICHD-III criteria.",
+       "interventionNames": [
+        "Drug: Rimegepant 75 mg"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Rimegepant 75 mg",
+       "description": "Patients using Rimegepant 75 mg orally disintegrating tablet every other day as migraine prevention",
+       "armGroupLabels": [
+        "Episodic migraine"
+       ],
+       "otherNames": [
+        "Rimegepant"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Changes in migraine frequency after three months of treatment"
+      },
+      {
+       "measure": "Percentage of 50% Responders (namely patients who presented a reduction of MMDs >/ = 50% compared to baseline) after three months of treatment with rimegepant"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Diagnosis of migraine without aura or migraine with aura, according to the 3rd edition of the International Classification of Headache Disorder (ICHD-III);\n* At least 4 monthly migraine days;\n* Good compliance to study procedures;\n* Availability of headache diary at least of the preceding months before enrollment.\n\nExclusion Criteria:\n\n* Subjects with contraindications for use of gepants;\n* Diagnosis of chronic migraine\n* Concomitant diagnosis of medical diseases and/or comorbidities that, in the Investigator's opinion might interfere with study assessments;\n* medical comorbidities that could interfere with study results;\n* Pregnancy and breastfeeding.\n* Changes in preventive treatments in the month before the first administration of rimegepant",
+     "healthyVolunteers": false,
+     "sex": "ALL",
+     "minimumAge": "18 Years",
+     "stdAges": [
+      "ADULT",
+      "OLDER_ADULT"
+     ],
+     "studyPopulation": "Multicentric study on patients attending the outpatient clinic of Italian Headache centres who meet criteria for rimegepant use for migraine preventive treatment.",
+     "samplingMethod": "NON_PROBABILITY_SAMPLE"
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [],
+     "locations": [
+      {
+       "facility": "SOD Centro Cefalee e Farmacologia Clinica, AOU Careggi",
+       "city": "Florence",
+       "state": "Florence",
+       "country": "Italy",
+       "status": "RECRUITING"
+      },
+      {
+       "facility": "IRCCS National Neurological Institute \"C. Mondino\" Foundation",
+       "city": "Pavia",
+       "state": "Pavia",
+       "country": "Italy",
+       "status": "RECRUITING"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07626307",
+     "briefTitle": "Evaluation of the Performance of the Doraldo-Castelletti Scale in Supporting the Neurologist's Decision to Refer Migraine Patients to Physiotherapy",
+     "officialTitle": "Multicenter Interventional Study for the Evaluation of the Performance of the Doraldo-Castelletti Scale in Supporting the Neurologist's Decision to Refer Migraine Patients to Physiotherapy (MIGSKA)"
+    },
+    "statusModule": {
+     "lastUpdatePostDateStruct": {
+      "date": "2026-06-04",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Istituto Auxologico Italiano",
+      "class": "OTHER"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "Migraine is the leading cause of disability worldwide among people aged 15 to 49. Although therapies targeting the CGRP pathway have improved the management of the condition, there are large groups of patients who do not respond to medications or for whom these are contraindicated. In this context, non-pharmacological therapies such as physical therapy play a crucial role.\n\nThe scientific literature highlights a strong link between migraine and cervical disorders:\n\n* 77% of migraine patients suffer from neck pain.\n* 93% have at least three musculoskeletal dysfunctions in the cervical region.\n* Patients with cervical symptoms experience more frequent attacks, greater disability, a poorer response to medication, and a higher risk of chronicity.\n\nDespite the proven utility of physical therapy for the prevention and treatment of migraine (as demonstrated by validated physical tests and standardized questionnaires such as the NDI, HDI, and HIT-6), musculoskeletal screening is not routinely included in neurological examinations. Neurologists in headache centers generally lack the time and specific manual skills required to perform a thorough physical assessment of the cervical spine.\n\nThere is therefore a lack of a rapid and effective screening tool that serves as a \"bridge\" between neurology and rehabilitation.\n\nThe primary objective of the MIGSKA study is to evaluate the performance of the Doraldo-Castelletti scale in assessing the clinical need and motivation of patients with migraine to undergo physical therapy. The study will also assess the utility of this scale as a decision-making tool for neurologists in referring appropriate patients to physical therapists.\n\nTo address this gap in clinical practice, the study analyzes the Doraldo-Castelletti scale. The adoption of this tool aims to:\n\n* Easily identify migraine patients with significant musculoskeletal dysfunction.\n* Quantify the patient's attitude and motivation toward manual therapy (a determining factor for treatment success).\n* Provide the neurologist with an objective and rapid criterion for prescribing a specialized physical therapy evaluation, promoting a genuine and effective multidisciplinary approach to migraine care."
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "designInfo": {
+      "allocation": "NA",
+      "interventionModel": "SINGLE_GROUP",
+      "primaryPurpose": "SUPPORTIVE_CARE",
+      "maskingInfo": {
+       "masking": "NONE"
+      }
+     },
+     "enrollmentInfo": {
+      "count": 439,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "Doraldo Castelletti scale",
+       "type": "EXPERIMENTAL",
+       "description": "Migraine patients are the targeted population for administration of the Doraldo-Castelletti scale during a neurological visit",
+       "interventionNames": [
+        "Other: Doraldo-Castelletti scale"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Doraldo-Castelletti scale",
+       "description": "During a routine neurological examination, the physician administers the Doraldo-Castelletti scale to the migraine patient. The scale consists of 10 multiple choice questions.",
+       "armGroupLabels": [
+        "Doraldo Castelletti scale"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Score of the Doraldo-Castelletti scale"
+      },
+      {
+       "measure": "Proportion of patients referred to physiotherapist"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Age between 18 and 70 years (inclusive)\n* Diagnosis of migraine established by a neurologist specialized in headache disorders\n* Headache Impact Test (HIT-6) ≥ 42\n* Ability to understand the study informed consent\n* Signed informed consent\n* Ability to comply with the study procedures\n\nExclusion Criteria:\n\n* Neurological diseases confounding the primary objective\n* Conditions confounding the primary objective (e.g., fibromyalgia, which could limit patient evaluation by the physiotherapist)\n* Previous physiotherapy treatments specifically for headache management\n* Psychiatric disorders confounding and/or interfering with the primary objective\n* Unstable psychiatric illness, cognitive impairment, dementia, or substance abuse compromising the participant's ability to provide informed consent, according to the investigator's judgment\n* Previous neurosurgical interventions involving the cervical region\n* Any condition deemed contraindicating study participation according to the investigator's judgment",
+     "healthyVolunteers": false,
+     "sex": "ALL",
+     "minimumAge": "18 Years",
+     "maximumAge": "70 Years",
+     "stdAges": [
+      "ADULT",
+      "OLDER_ADULT"
+     ]
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [],
+     "locations": [
+      {
+       "facility": "Istituto Auxologico Italiano",
+       "city": "Milan",
+       "state": "",
+       "country": "Italy",
+       "status": "RECRUITING"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07617441",
+     "briefTitle": "The Neuroanatomical and Psychological Correlates of Suggestibility in Patients With Non-Responsive Chronic Migraine",
+     "officialTitle": "The Neuroanatomical and Psychological Correlates of Suggestibility in Patients With Non-Responsive Chronic Migraine"
+    },
+    "statusModule": {
+     "lastUpdatePostDateStruct": {
+      "date": "2026-06-01",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Istituto per la Ricerca e l'Innovazione Biomedica",
+      "class": "OTHER"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "Chronic migraine is a disabling neurovascular disorder and one of the leading causes of years lived with disability worldwide. Population-based studies report a worrying level of resistance to currently available treatments in clinical practice. For this reason, the clinical and scientific community is increasingly investigating new therapeutic approaches aimed at reducing the burden of symptoms and improving patients' quality of life.\n\nAmong the alternative therapeutic approaches explored in migraine research, the placebo effect has emerged as a potentially important mechanism. However, the duration and intensity of its beneficial effects on migraine symptoms are still poorly understood. In particular, there is a need to identify biological and clinical markers that may predict which patients are more likely to benefit from placebo-related mechanisms.\n\nOne of the most promising factors is suggestibility, namely the tendency of an individual to respond to suggestions, expectations, or contextual influences. It is possible that patients with non-responsive chronic migraine may show different levels of suggestibility, which could influence the effectiveness of placebo-related responses.\n\nTo investigate this hypothesis, it is first necessary to better understand the psychobiological characteristics of patients with non-responsive chronic migraine (NRCM). Therefore, the primary aim of this monocentric observational study is to characterize the neurobiological and psychological profile of individuals affected by NRCM through advanced magnetic resonance imaging techniques (connectomics) and a comprehensive battery of psychodiagnostic assessments, including the evaluation of suggestibility.\n\nThe study plans to recruit at least 100 patients with NRCM and 100 healthy control subjects matched for age and sex. By comparing participants with high and low levels of suggestibility, the study aims to identify new neurobiological profiles (bio-phenotypes) associated with these characteristics. These findings may contribute to future research on the placebo effect and help develop more personalized treatment strategies for patients with chronic migraine who do not respond to conventional therapies."
+    },
+    "designModule": {
+     "studyType": "OBSERVATIONAL",
+     "patientRegistry": false,
+     "designInfo": {
+      "observationalModel": "CASE_CONTROL",
+      "timePerspective": "CROSS_SECTIONAL"
+     },
+     "enrollmentInfo": {
+      "count": 200,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "**Patients with Non-Responsive Chronic Migraine (NRCM)**"
+      },
+      {
+       "label": "Healthy Controls"
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Suggestibility levels in chronic migraine"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria for Non-Responsive Chronic Migraine subjects:\n\n* adults aged ≥ 18 years and ≤ 75 years;\n* diagnosis of non-responsive chronic migraine (NRCM) according to ICHD-3 beta criteria;\n* presence of at least 8 migraine days per month associated with disability (MIDAS ≥ 11), and insufficient response after 6 weeks or inability to tolerate at least three previously prescribed migraine preventive agents, i.e., resistance to standard therapy for at least 6 weeks;\n* signed informed consent.\n\nInclusion Criteria for healthy subjects are:\n\n* adults aged ≥ 18 years and not older than 75 years;\n* absence of a diagnosis of NRCM according to ICHD3beta or other relevant -neurological disorders as assessed during the medical history taken at the headache center;\n* signed informed consent.\n\nExclusion Criteria:\n\n* older than 75 years;\n* children\n* pregnant or breastfeeding women;\n* history of alcohol or substance abuse;\n* affected by concomitant neurological, cardiovascular, or cerebrovascular diseases;\n* liver disease or kidney disease;\n* psychiatric disorders (psychosis, major depression, bipolar disorder).\n* diagnosis or history of migraine (for healthy subjects).",
+     "healthyVolunteers": true,
+     "sex": "ALL",
+     "minimumAge": "18 Years",
+     "maximumAge": "75 Years",
+     "stdAges": [
+      "ADULT",
+      "OLDER_ADULT"
+     ],
+     "studyPopulation": "The study population consists of patients with non-responsive chronic migraine ( NRCM ) attending the Headache Centre of the \"Pugliese-Ciaccio\" Hospital in Catanzaro, Italy. In parallel, healthy control subjects matched for age and sex will be recruited from the general population, residing in or domiciled in the Calabria region, through institutional advertisements and communications from the Headache and Adaptive Disorders Centre of the same hospital. All participants will undergo clinical screening and, if eligible, will be further assessed at the clinical and neuroimaging facilities involved in the study, including the neuroimaging unit of the IBSBC-CNR located at the \"Mater Domini\" Hospital in Catanzaro, Italy.",
+     "samplingMethod": "NON_PROBABILITY_SAMPLE"
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [],
+     "locations": [
+      {
+       "facility": "Renato Dulbecco University Hospital",
+       "city": "Catanzaro",
+       "state": "Catanzaro",
+       "country": "Italy",
+       "status": "RECRUITING"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
