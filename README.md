@@ -1,6 +1,6 @@
 # Fine Print
 
-**Live site: https://fine-print-trials.netlify.app**
+**Live site: https://fineprinttrials.com**
 
 **Read a clinical trial before you say yes.** Fine Print finds studies that are recruiting now, and lets your own AI
 put the official record into plain words. Every statement is tied to the line of the record it comes from.

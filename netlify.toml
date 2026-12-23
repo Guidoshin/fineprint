@@ -10,3 +10,10 @@
   [headers.values]
     Referrer-Policy = "no-referrer"
     X-Content-Type-Options = "nosniff"
+
+# The first address, still in emails and posts, leads to the same page on the site's own domain.
+[[redirects]]
+  from = "https://fine-print-trials.netlify.app/*"
+  to = "https://fineprinttrials.com/:splat"
+  status = 301
+  force = true
