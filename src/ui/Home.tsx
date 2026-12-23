@@ -135,6 +135,7 @@ export function Home({ openMap }: { openMap: () => void }) {
               <li><a href="https://clinicaltrials.gov" target="_blank" rel="noreferrer">ClinicalTrials.gov</a></li>
               <li><a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noreferrer">PubMed<sup>®</sup></a></li>
             </ul>
+            <p className="run-by"><a href="https://www.nlm.nih.gov" target="_blank" rel="noreferrer">{t.runBy}</a></p>
           </div>
         </div>
         <Leaflet />

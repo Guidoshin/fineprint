@@ -129,6 +129,8 @@ h1 { font-size: clamp(44px, 6.1vw, 96px); line-height: 0.98; letter-spacing: -0.
 .sources ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .sources a { display: inline-block; padding: 8px 0; font-size: 20px; font-weight: 500; letter-spacing: -0.015em; text-decoration: none; }
 .sources a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--marker); text-underline-offset: 5px; }
+.sources .run-by { flex-basis: 100%; }
+.sources .run-by a { padding: 0; font-size: 15px; font-weight: 400; letter-spacing: 0; line-height: 1.45; }
 .sources sup { font-size: 0.55em; line-height: 0; vertical-align: 0.6em; }
 
 .leaflet { position: relative; display: flex; flex-direction: column; height: calc(100dvh - 60px); min-height: 560px; overflow: hidden; background: var(--sheet); padding: 28px var(--gap) 0; }
