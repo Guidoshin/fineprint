@@ -15,6 +15,7 @@ import totals from '../world/totals.json';
 import { Logo } from './Logo.tsx';
 import { usePage } from './page.ts';
 import type { Page } from './page.ts';
+import { SUPPORT } from './support.ts';
 
 const LIT = 'the medication dose must be stable for at least 3 months prior to the Screening visit';
 
@@ -104,6 +105,7 @@ export function Home({ openMap }: { openMap: () => void }) {
   const rows = [
     [t.toRegistry, t.toRegistryWhat], [t.toAi, t.toAiWhat], [t.toTeam, t.toTeamWhat], [t.toPubmed, t.toPubmedWhat],
   ];
+  const ways = SUPPORT.filter(({ link }) => link);
   return (
     <main>
       <section className="opening">
@@ -126,6 +128,14 @@ export function Home({ openMap }: { openMap: () => void }) {
               <button type="button" className="link" onClick={startExample}>{t.seeExample}</button>
             </div>
           </form>
+          {/* Names, not logos: the library that runs both keeps its logos for its own use. */}
+          <div className="sources">
+            <p>{t.connectedTo}</p>
+            <ul dir="ltr">
+              <li><a href="https://clinicaltrials.gov" target="_blank" rel="noreferrer">ClinicalTrials.gov</a></li>
+              <li><a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noreferrer">PubMed<sup>®</sup></a></li>
+            </ul>
+          </div>
         </div>
         <Leaflet />
       </section>
@@ -142,7 +152,23 @@ export function Home({ openMap }: { openMap: () => void }) {
       </section>
       <footer className="end">
         <Logo />
-        <p>{t.notAdvice}</p>
+        <div className="end-words">
+          <div>
+            <p>{t.notAdvice}</p>
+            <p>{t.independent}</p>
+          </div>
+          {ways.length > 0 ? (
+            <section className="support">
+              <h2>{t.support}</h2>
+              <p>{t.supportWhat}</p>
+              <div>
+                {ways.map(({ name, link }) => (
+                  <a key={name} href={link} target="_blank" rel="noreferrer">{fill(t.donate, { name })}</a>
+                ))}
+              </div>
+            </section>
+          ) : null}
+        </div>
       </footer>
     </main>
   );

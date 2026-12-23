@@ -124,6 +124,12 @@ h1 { font-size: clamp(44px, 6.1vw, 96px); line-height: 0.98; letter-spacing: -0.
 ::placeholder { color: var(--soft); opacity: 0.85; }
 .search .small, .search .actions { grid-column: 1 / -1; }
 .search .main { min-height: 54px; font-size: 18px; }
+.sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; max-width: 620px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.sources p { color: var(--soft); font-size: 15px; }
+.sources ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.sources a { display: inline-block; padding: 8px 0; font-size: 20px; font-weight: 500; letter-spacing: -0.015em; text-decoration: none; }
+.sources a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--marker); text-underline-offset: 5px; }
+.sources sup { font-size: 0.55em; line-height: 0; vertical-align: 0.6em; }
 
 .leaflet { position: relative; display: flex; flex-direction: column; height: calc(100dvh - 60px); min-height: 560px; overflow: hidden; background: var(--sheet); padding: 28px var(--gap) 0; }
 .fine { columns: 3; column-gap: 18px; font: 400 10px/13px var(--fine); color: var(--soft); hyphens: auto; }
@@ -165,7 +171,14 @@ h1 { font-size: clamp(44px, 6.1vw, 96px); line-height: 0.98; letter-spacing: -0.
 }
 .end { padding: 56px var(--gap) 40px; background: var(--sheet); }
 .end .logo { width: 100%; height: auto; }
-.end p { max-width: 68ch; margin-top: 36px; color: var(--soft); font-size: 15px; }
+.end p { max-width: 68ch; color: var(--soft); font-size: 15px; }
+.end-words { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 64px; margin-top: 36px; }
+.end-words > div { display: grid; flex: 1 1 24em; align-content: start; gap: 10px; }
+.support { flex: 0 1 24em; }
+.support h2 { font-size: 17px; font-weight: 500; line-height: 1.4; }
+.support div { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.support a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 6px; font-size: 15px; font-weight: 500; text-decoration: none; }
+.support a:hover { background: var(--ink); color: var(--paper); }
 
 /* The two sides */
 .working { display: flex; flex-direction: column; height: 100dvh; }

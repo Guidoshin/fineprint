@@ -3,6 +3,10 @@
 import type { Lang } from './strings.ts';
 
 const en = {
+  connectedTo: 'Connected to',
+  independent: 'Fine Print is independent. It isn’t affiliated with or endorsed by ClinicalTrials.gov, PubMed or the U.S. National Library of Medicine.',
+  support: 'Support Fine Print', supportWhat: 'It’s free to use. Donations go to Guido Interlandi, who makes it.',
+  donate: 'Donate with {name}',
   navSearch: 'Search', navMap: 'Map',
   mapTitle: 'Where studies are recruiting', mapShow: 'Show on the map', everyCondition: 'Every condition',
   mapTotal: '{n} studies in {m} countries',
@@ -41,6 +45,10 @@ const en = {
 export type MapStrings = typeof en;
 
 const it: MapStrings = {
+  connectedTo: 'Collegato a',
+  independent: 'Fine Print è indipendente. Non è affiliato a ClinicalTrials.gov, a PubMed o alla National Library of Medicine degli Stati Uniti, né approvato da loro.',
+  support: 'Sostieni Fine Print', supportWhat: 'Usarlo è gratis. Le donazioni vanno a Guido Interlandi, che lo realizza.',
+  donate: 'Dona con {name}',
   navSearch: 'Cerca', navMap: 'Mappa',
   mapTitle: 'Dove si cercano partecipanti', mapShow: 'Mostra sulla mappa', everyCondition: 'Tutte le malattie',
   mapTotal: '{n} studi in {m} Paesi',
@@ -77,6 +85,10 @@ const it: MapStrings = {
 };
 
 const fr: MapStrings = {
+  connectedTo: 'Connecté à',
+  independent: 'Fine Print est indépendant. Il n’est ni affilié à ClinicalTrials.gov, à PubMed ou à la National Library of Medicine des États-Unis, ni approuvé par eux.',
+  support: 'Soutenir Fine Print', supportWhat: 'Son utilisation est gratuite. Les dons vont à Guido Interlandi, qui le réalise.',
+  donate: 'Faire un don avec {name}',
   navSearch: 'Recherche', navMap: 'Carte',
   mapTitle: 'Où les études recrutent', mapShow: 'Voir sur la carte', everyCondition: 'Toutes les maladies',
   mapTotal: '{n} études dans {m} pays',
@@ -113,6 +125,10 @@ const fr: MapStrings = {
 };
 
 const he: MapStrings = {
+  connectedTo: 'מחובר אל',
+  independent: 'Fine Print הוא פרויקט עצמאי. הוא אינו קשור ל-ClinicalTrials.gov, ל-PubMed או לספרייה הלאומית לרפואה של ארצות הברית, ואינו מאושר על ידם.',
+  support: 'לתמוך ב-Fine Print', supportWhat: 'השימוש חינם. התרומות מגיעות לגווידו אינטרלנדי, שיוצר את האתר.',
+  donate: 'לתרום דרך {name}',
   navSearch: 'חיפוש', navMap: 'מפה',
   mapTitle: 'איפה מחקרים מגייסים', mapShow: 'להציג על המפה', everyCondition: 'כל המצבים הרפואיים',
   mapTotal: '{n} מחקרים ב-{m} מדינות',
@@ -149,6 +165,10 @@ const he: MapStrings = {
 };
 
 const ar: MapStrings = {
+  connectedTo: 'متصل بـ',
+  independent: 'Fine Print مشروع مستقل. لا يتبع ClinicalTrials.gov أو PubMed أو المكتبة الوطنية الأمريكية للطب، ولا يحظى باعتماد منها.',
+  support: 'ادعم Fine Print', supportWhat: 'الاستخدام مجاني. تذهب التبرعات إلى غويدو إنترلاندي، صانع الموقع.',
+  donate: 'تبرع عبر {name}',
   navSearch: 'بحث', navMap: 'خريطة',
   mapTitle: 'أين تستقبل الدراسات مشاركين', mapShow: 'اعرض على الخريطة', everyCondition: 'كل الحالات',
   mapTotal: 'الدراسات: {n}، البلدان: {m}',
@@ -185,6 +205,10 @@ const ar: MapStrings = {
 };
 
 const zh: MapStrings = {
+  connectedTo: '数据连接',
+  independent: 'Fine Print 是独立项目，与 ClinicalTrials.gov、PubMed 或美国国家医学图书馆无关联，也未获其认可。',
+  support: '支持 Fine Print', supportWhat: '本网站免费使用。捐款归网站制作者 Guido Interlandi 所有。',
+  donate: '通过 {name} 捐款',
   navSearch: '搜索', navMap: '地图',
   mapTitle: '哪些地方正在招募', mapShow: '在地图上显示', everyCondition: '所有疾病',
   mapTotal: '{m} 个国家和地区，{n} 项研究',
