@@ -145,3 +145,48 @@ test('nothing goes to PubMed until the visitor asks for papers', async ({ page }
   await expect(page.getByRole('link', { name: 'See all 22 on PubMed' })).toBeVisible();
   expect(asked[0]).toBe('NCT06641466[si]');
 });
+
+test('on a phone the globe turns, zooms and takes a tap, and a country opens in sight', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  await page.goto('/?lang=it&theme=light');
+  await page.getByRole('button', { name: 'Mappa', exact: true }).tap();
+  await expect(page.getByText(/studi in 175 Paesi/)).toBeInViewport();
+  await expect(page.locator('.globe-frame')).toBeInViewport({ ratio: 1 });
+
+  const box = (await page.locator('.globe-frame').boundingBox())!;
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  const touch = await context.newCDPSession(page);
+  const gesture = async (from: [number, number][], to: [number, number][]) => {
+    const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', points: [number, number][]) => touch.send(
+      'Input.dispatchTouchEvent', { type, touchPoints: points.map(([px, py], id) => ({ x: px, y: py, id })) });
+    await send('touchStart', from);
+    for (let step = 1; step <= 8; step += 1) {
+      await send('touchMove', from.map(([px, py], i) => [px + ((to[i]![0] - px) * step) / 8, py + ((to[i]![1] - py) * step) / 8]));
+    }
+    await send('touchEnd', []);
+  };
+  const land = () => page.locator('.land').getAttribute('d');
+  const size = async () => Number(await page.locator('.sea').getAttribute('r'));
+
+  const before = await land();
+  await gesture([[x, y + 60]], [[x, y - 60]]);
+  await expect.poll(land).not.toBe(before);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await gesture([[x, y - 60]], [[x, y + 60]]);
+
+  const small = await size();
+  await gesture([[x - 30, y], [x + 30, y]], [[x - 75, y], [x + 75, y]]);
+  await expect.poll(async () => (await size()) / small).toBeCloseTo(2.5, 1);
+  await expect(page.locator('.country')).toHaveCount(0);
+
+  const dot = (await page.locator('.dot').evaluateAll((dots, frame) => dots.map((each) => each.getBoundingClientRect())
+    .map((r) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2, width: r.width }))
+    .filter((r) => r.x > 40 && r.x < 300 && r.y > frame.y + 40 && r.y < frame.y + frame.height - 40)
+    .sort((a, b) => b.width - a.width)[0]!, box));
+  // A fingertip that rolls a few pixels is still a tap.
+  await gesture([[dot.x, dot.y]], [[dot.x + 5, dot.y + 4]]);
+  await expect(page.locator('.country h2')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.dot.lit')).toBeInViewport();
+  await context.close();
+});

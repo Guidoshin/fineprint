@@ -146,6 +146,8 @@ export default function MapView() {
   };
   const submit = (event: FormEvent) => {
     event.preventDefault();
+    // Closes a phone's keyboard, which would cover the map.
+    (document.activeElement as HTMLElement | null)?.blur();
     show(typed);
   };
 
@@ -191,7 +193,7 @@ export default function MapView() {
   const chips = [['', t.everyCondition] as const, ...suggestedIn(lang).map((name) => [name, name] as const)];
 
   return (
-    <main className="desk atlas" ref={main}>
+    <main className={map.country ? 'desk atlas on-country' : 'desk atlas'} ref={main}>
       <div className="pane places" onScroll={draw}>
         <div className="places-top">
           <h1>{t.mapTitle}</h1>

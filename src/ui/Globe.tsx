@@ -13,6 +13,7 @@ import { pointOf } from '../world/places.ts';
 const LAND = feature(land as unknown as Topology, 'land');
 const LARGEST = 0.105;
 const LABELS = 8;
+const LARGEST_ZOOM = 5;
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 
 export interface Dot { x: number; y: number; r: number }
@@ -40,8 +41,12 @@ function placeLabels(dots: Shown[], first: (string | null)[], text: Props['label
   return order.flatMap((dot) => {
     const words = text(dot.country, dot.studies);
     const wide = words.length * 7.4 + 6;
-    // The line to the chosen country arrives from the list's side, so its name goes on the other.
-    const flip = dot.country === lineFromRight || dot.x + dot.r + wide > width - 4;
+    // The line to the chosen country arrives from the list's side, so its name goes on the other. A name that must
+    // show, on a phone with no line, takes the side with fewer circles under it.
+    const under = (side: number) => crowd.filter((other) => other.country !== dot.country
+      && Math.abs(other.y - dot.y) < other.r + 9 && (other.x - dot.x) * side > 0 && Math.abs(other.x - dot.x) < dot.r + wide).length;
+    const flip = dot.country === lineFromRight || dot.x + dot.r + wide > width - 4
+      || (width < 500 && first.includes(dot.country) && under(-1) < under(1) && dot.x - dot.r - wide > 4);
     const left = flip ? dot.x - dot.r - wide : dot.x + dot.r + 2;
     const box = { left, right: left + wide, top: dot.y - 9, bottom: dot.y + 9 };
     const asked = first.includes(dot.country);
@@ -63,7 +68,9 @@ export function Globe({ counts, chosen, start, label, words, onChoose, onDot }: 
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [view, setView] = useState({ longitude: start[0], latitude: start[1], zoom: 1 });
   const [near, setNear] = useState<string | null>(null);
-  const held = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  // Every finger or pointer that is down. One turns the globe, two also zoom it.
+  const down = useRef(new Map<number, { x: number; y: number }>());
+  const moved = useRef(false);
   const live = useRef(view);
   live.current = view;
 
@@ -131,46 +138,57 @@ export function Globe({ counts, chosen, start, label, words, onChoose, onDot }: 
   // The closest circle to the pointer, so a finger can choose a small country.
   const closest = (event: PointerEvent): string | null => {
     const box = frame.current!.getBoundingClientRect();
-    const reach = event.pointerType === 'touch' ? 22 : 9;
+    const reach = event.pointerType === 'touch' ? 30 : 9;
     const [first] = dots.map((dot) => ({
       dot, gap: Math.max(0, Math.hypot(event.clientX - box.left - dot.x, event.clientY - box.top - dot.y) - dot.r),
     })).filter(({ gap }) => gap < reach).sort((a, b) => a.gap - b.gap || a.dot.r - b.dot.r);
     return first?.dot.country ?? null;
   };
   const onPointerDown = (event: PointerEvent) => {
-    held.current = { x: event.clientX, y: event.clientY, moved: false };
+    moved.current = down.current.size > 0;
+    down.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
     frame.current!.setPointerCapture(event.pointerId);
   };
   const onPointerMove = (event: PointerEvent) => {
-    const from = held.current;
+    const from = down.current.get(event.pointerId);
     if (!from) {
       setNear(closest(event));
       return;
     }
-    const [dx, dy] = [event.clientX - from.x, event.clientY - from.y];
-    if (!from.moved && Math.hypot(dx, dy) < 4) {
+    const to = { x: event.clientX, y: event.clientY };
+    // A fingertip rolls a little during a tap.
+    if (!moved.current && Math.hypot(to.x - from.x, to.y - from.y) < (event.pointerType === 'touch' ? 10 : 4)) {
       return;
     }
-    held.current = { x: event.clientX, y: event.clientY, moved: true };
-    const turn = 180 / Math.PI / Math.max(scale, 1);
-    setView((now) => ({
-      ...now, longitude: ((now.longitude - dx * turn + 540) % 360) - 180, latitude: clamp(now.latitude + dy * turn, -80, 80),
-    }));
+    moved.current = true;
+    down.current.set(event.pointerId, to);
+    const other = [...down.current].find(([id]) => id !== event.pointerId)?.[1];
+    const spread = other ? Math.hypot(to.x - other.x, to.y - other.y) / Math.max(1, Math.hypot(from.x - other.x, from.y - other.y)) : 1;
+    // With two fingers the globe follows the point between them.
+    const share = other ? 0.5 : 1;
+    setView((now) => {
+      const next = clamp(now.zoom * spread, 1, LARGEST_ZOOM);
+      const turn = (share * 180) / Math.PI / Math.max(radius * next, 1);
+      return {
+        zoom: next,
+        longitude: ((now.longitude - (to.x - from.x) * turn + 540) % 360) - 180,
+        latitude: clamp(now.latitude + (to.y - from.y) * turn, -80, 80),
+      };
+    });
   };
   const onPointerUp = (event: PointerEvent) => {
-    const country = held.current && !held.current.moved ? closest(event) : null;
-    held.current = null;
+    const country = down.current.delete(event.pointerId) && !moved.current ? closest(event) : null;
     if (country) {
       onChoose(country);
     }
   };
-  const zoom = (by: number) => setView((now) => ({ ...now, zoom: clamp(now.zoom * by, 1, 5) }));
+  const zoom = (by: number) => setView((now) => ({ ...now, zoom: clamp(now.zoom * by, 1, LARGEST_ZOOM) }));
 
   return (
     <div className="globe">
       <div className={near ? 'globe-frame on-dot' : 'globe-frame'} ref={frame} onPointerDown={onPointerDown} onPointerMove={onPointerMove}
         onPointerUp={onPointerUp} onPointerLeave={() => setNear(null)}
-        onPointerCancel={() => { held.current = null; }}>
+        onPointerCancel={(event) => { down.current.delete(event.pointerId); }}>
         <svg width={width} height={height} role="img" aria-label={words.title} direction="ltr">
           <circle className="sea" cx={width / 2} cy={height / 2} r={scale} />
           <path className="land" d={outline} />
@@ -185,7 +203,7 @@ export function Globe({ counts, chosen, start, label, words, onChoose, onDot }: 
         </svg>
       </div>
       <div className="zoom">
-        <button type="button" aria-label={words.zoomIn} disabled={view.zoom >= 5} onClick={() => zoom(1.5)}>+</button>
+        <button type="button" aria-label={words.zoomIn} disabled={view.zoom >= LARGEST_ZOOM} onClick={() => zoom(1.5)}>+</button>
         <button type="button" aria-label={words.zoomOut} disabled={view.zoom <= 1} onClick={() => zoom(1 / 1.5)}>−</button>
       </div>
     </div>

@@ -293,10 +293,10 @@ button.statement:hover { text-decoration: underline; text-decoration-color: var(
 .country .chart { width: 100%; margin-top: 26px; }
 .globe-side { display: flex; flex-direction: column; background: var(--sheet); overflow: hidden; }
 .globe { position: relative; flex: 1; min-height: 0; }
-.globe-frame { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: pan-y; }
+.globe-frame { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .globe-frame:active { cursor: grabbing; }
 .globe-frame.on-dot { cursor: pointer; }
-.globe svg { display: block; user-select: none; }
+.globe svg { display: block; -webkit-user-select: none; user-select: none; }
 .sea { fill: var(--paper); }
 .land { fill: var(--sheet); stroke: var(--rule); stroke-width: 0.8; }
 [data-aic-theme='dark'] .land { fill: #12463d; }
@@ -306,7 +306,7 @@ button.statement:hover { text-decoration: underline; text-decoration-color: var(
 .globe text { fill: var(--ink); font: 500 13px var(--voice); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
 .globe text.lit { font-size: 15px; }
 .zoom { position: absolute; inset-block-end: 16px; inset-inline-end: 20px; display: grid; }
-.zoom button { width: 44px; height: 44px; border: 1.5px solid var(--ink); background: var(--paper); font-size: 22px; line-height: 1; }
+.zoom button { width: 44px; height: 44px; border: 1.5px solid var(--ink); background: var(--paper); font-size: 22px; line-height: 1; touch-action: manipulation; }
 .zoom button:first-child { border-radius: 6px 6px 0 0; border-bottom: 0; }
 .zoom button:last-child { border-radius: 0 0 6px 6px; }
 .zoom button:disabled { color: var(--rule); cursor: default; }
@@ -366,12 +366,23 @@ button.statement:hover { text-decoration: underline; text-decoration-color: var(
   .with-map { height: auto; }
   .atlas { display: flex; flex-direction: column; }
   .places { display: contents; }
-  .places-top { padding: 22px var(--gap) 18px; }
+  /* The globe is the page here: the search above it stays short, and the total below it stays in sight. A finger on
+     the globe turns it, so there is always something else to scroll by. */
+  .places-top { padding: 14px var(--gap) 0; }
+  .places-top h1 { font-size: clamp(24px, 7vw, 34px); }
+  .places form { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; margin-top: 12px; }
+  .places form .main { padding-inline: 16px; }
+  .places .kinds { flex-wrap: nowrap; margin: 6px calc(-1 * var(--gap)) 0; padding-inline: var(--gap); overflow-x: auto; scrollbar-width: none; }
+  .places .kinds::-webkit-scrollbar { display: none; }
+  .places .kinds button { flex: none; }
   .globe-side { order: 1; }
-  .globe { flex: none; height: 104vw; max-height: 560px; }
-  .places-list { order: 2; padding: 4px var(--gap) 64px; }
-  .places form { grid-template-columns: 1fr; }
-  .places form .main { justify-content: center; }
+  .globe { flex: none; height: clamp(250px, calc(100dvh - 356px), 560px); }
+  .globe-help { padding-block: 8px 10px; }
+  .on-country .globe-help { display: none; }
+  .places-list { order: 2; display: flex; flex-direction: column; align-items: stretch; padding: 0 var(--gap) 64px; }
+  .places-list > .link { align-self: flex-start; }
+  .map-total { padding-top: 14px; }
+  .on-country .country { order: -1; }
   .chart li { grid-template-columns: minmax(0, 1fr) 3.6em; }
   .chart li .bar-track { grid-column: 1 / -1; grid-row: 2; }
   .countries button { grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) 3.4em; min-height: 44px; }
