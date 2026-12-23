@@ -19,8 +19,8 @@ export const LANGS: { code: Lang; name: string; dir: 'ltr' | 'rtl' }[] = [
 const en = {
   headline: 'Read a clinical trial before you say yes.',
   intro: 'Find studies that are recruiting now. Your own AI puts the official record into plain words and shows you the line each one comes from.',
-  condition: 'Condition', conditionHint: 'Migraine',
-  place: 'Country or city', placeHint: 'Italy',
+  condition: 'Condition', conditionHint: 'Type an illness',
+  place: 'Country or city', placeHint: 'Type a country',
   registryEnglish: 'The registry is in English, so search with English words.',
   find: 'Find studies', seeExample: 'See an example',
   heroPlain: 'Changed your medication recently? This study wants the dose steady for three months first.',
@@ -71,7 +71,7 @@ export type Strings = typeof en;
 const fr: Strings = {
   headline: 'Lisez un essai clinique avant de dire oui.',
   intro: 'Trouvez des études qui recrutent en ce moment. Votre propre IA traduit la fiche officielle en mots simples et vous montre la ligne d’où vient chaque phrase.',
-  condition: 'Maladie', conditionHint: 'Migraine', place: 'Pays ou ville', placeHint: 'France',
+  condition: 'Maladie', conditionHint: 'Nom en anglais', place: 'Pays ou ville', placeHint: 'Tapez un pays',
   registryEnglish: 'Le registre est en anglais : cherchez avec des mots anglais.',
   find: 'Trouver des études', seeExample: 'Voir un exemple',
   heroPlain: 'Votre traitement a changé récemment ? Cette étude demande une dose stable depuis trois mois.',
@@ -120,7 +120,7 @@ const fr: Strings = {
 const ar: Strings = {
   headline: 'اقرأ التجربة السريرية قبل أن توافق.',
   intro: 'اعثر على دراسات تستقبل مشاركين الآن. يحوّل ذكاؤك الاصطناعي السجل الرسمي إلى كلمات بسيطة ويريك السطر الذي جاءت منه كل جملة.',
-  condition: 'الحالة المرضية', conditionHint: 'Migraine', place: 'البلد أو المدينة', placeHint: 'Italy',
+  condition: 'الحالة المرضية', conditionHint: 'اكتب بالإنجليزية', place: 'البلد أو المدينة', placeHint: 'اكتب اسم البلد',
   registryEnglish: 'السجل باللغة الإنجليزية، لذا ابحث بكلمات إنجليزية.',
   find: 'ابحث عن دراسات', seeExample: 'شاهد مثالًا',
   heroPlain: 'هل تغيّر دواؤك مؤخرًا؟ تشترط هذه الدراسة ثبات الجرعة ثلاثة أشهر أولًا.',
@@ -169,7 +169,7 @@ const ar: Strings = {
 const he: Strings = {
   headline: 'לקרוא ניסוי קליני לפני שאומרים כן.',
   intro: 'מצאו מחקרים שמגייסים עכשיו. ה-AI שלכם מתרגם את הרשומה הרשמית למילים פשוטות ומראה מאיזו שורה הגיע כל משפט.',
-  condition: 'מצב רפואי', conditionHint: 'Migraine', place: 'מדינה או עיר', placeHint: 'Israel',
+  condition: 'מצב רפואי', conditionHint: 'שם באנגלית', place: 'מדינה או עיר', placeHint: 'הקלידו מדינה',
   registryEnglish: 'המאגר באנגלית, לכן חפשו במילים באנגלית.',
   find: 'חיפוש מחקרים', seeExample: 'לצפייה בדוגמה',
   heroPlain: 'התרופה שלכם השתנתה לאחרונה? המחקר הזה דורש קודם מינון יציב במשך שלושה חודשים.',
@@ -218,7 +218,7 @@ const he: Strings = {
 const zh: Strings = {
   headline: '答应之前，先读懂临床试验。',
   intro: '查找正在招募的研究。你自己的 AI 会把官方记录变成浅显的话，并指出每句话出自哪一行。',
-  condition: '疾病', conditionHint: 'Migraine', place: '国家或城市', placeHint: 'China',
+  condition: '疾病', conditionHint: '请用英文输入', place: '国家或城市', placeHint: '输入国家',
   registryEnglish: '登记库为英文，请用英文搜索。',
   find: '查找研究', seeExample: '查看示例',
   heroPlain: '最近换过药？这项研究要求剂量先稳定三个月。',

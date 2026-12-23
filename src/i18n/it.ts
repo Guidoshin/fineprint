@@ -5,7 +5,7 @@ import type { Strings } from './strings.ts';
 export const it: Strings = {
   headline: 'Leggi uno studio clinico prima di dire di sì.',
   intro: 'Trova gli studi che cercano partecipanti adesso. La tua AI riscrive la scheda ufficiale in parole semplici e ti mostra la riga da cui viene ogni frase.',
-  condition: 'Malattia', conditionHint: 'Emicrania', place: 'Paese o città', placeHint: 'Italia',
+  condition: 'Malattia', conditionHint: 'Scrivi il nome', place: 'Paese o città', placeHint: 'Scrivi un Paese',
   registryEnglish: 'Il registro è in inglese. Qui puoi usare i nomi italiani più comuni. Se non trovi nulla, prova con il termine inglese.',
   find: 'Trova studi', seeExample: 'Guarda un esempio',
   heroPlain: 'Hai cambiato terapia da poco? Questo studio chiede prima tre mesi con la stessa dose.',
