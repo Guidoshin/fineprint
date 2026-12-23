@@ -10,6 +10,11 @@ Built with [AI Connect](https://github.com/tensorpass/aiconnect) and live data f
 
 ![A plain statement on the left, joined by a pink line to the sentence it comes from in the record on the right](docs/reading.png)
 
+There are two ways in: **search** by condition and place, or the **map**, which counts the studies recruiting in each
+country and city and shows their stage and who can join.
+
+![The globe with Italy chosen, tied by a pink line to its cities and counts](docs/map.png)
+
 ## Why this needs AI Connect
 
 People ask a trial finder about their diagnosis, their medication and their cycle. A site that answers with its own API
@@ -38,6 +43,10 @@ npm run dev
 | `src/ai/message.ts` | Builds the message from separate parts, so a struck detail can't return inside a sentence. |
 | `src/ui/MessageCard.tsx` | AI Connect's approval, drawn as a card where you strike out what you won't share. |
 | `src/ui/Thread.tsx` | The line from the statement to its source. |
+| `src/world/count.ts` | Counts studies by country, city, stage and age, for the map and for its saved first view. |
+| `src/ui/Globe.tsx` | The globe. The list beside it holds the same numbers, for a keyboard or a screen reader. |
+| `src/registry/papers.ts` | Papers from PubMed about a study and its medicine, only when the visitor asks. |
+| `src/i18n/` | Six languages, and the way from an Italian search to the registry's English. |
 | `src/ai/example.ts` | The scripted client behind the example. |
 
 The design decisions are in [DESIGN.md](DESIGN.md).
@@ -45,20 +54,24 @@ The design decisions are in [DESIGN.md](DESIGN.md).
 ## Tests
 
 ```bash
-npm test          # quotes, parsing, redaction
+npm test          # quotes, parsing, redaction, counting, Italian search
 npm run build && npx playwright install chromium && npm run e2e
 ```
 
-The browser tests cover the example in five languages, a stand-in wallet on the live path, a quote the model made up,
-and a reload that keeps the conversation.
+The browser tests cover the example in six languages, a stand-in wallet on the live path, a quote the model made up,
+a reload that keeps the conversation, a search from the map, and that PubMed hears nothing until someone asks.
+
+`node scripts/save-world.mjs` counts the whole registry again for the map's first view.
 
 ## Limits
 
 - It explains public records. It can't say whether someone qualifies, and it isn't medical advice.
 - A checked quote proves the line exists. It doesn't prove the plain sentence reads it correctly, which is why both are
   always shown together.
-- French, Hebrew, Arabic and Chinese were drafted with AI and need native review.
+- The map reads up to 10,000 studies for one condition. A word as broad as "cancer" goes past that, and the page says so.
+- Every condition together is a saved count with its date. A single condition is counted live.
+- Italian, French, Hebrew, Arabic and Chinese were drafted with AI and need native review.
 - It has not been tested with patients yet.
 
-Made with help from an AI coding tool (Claude). Not affiliated with ClinicalTrials.gov or the U.S. National Library of
-Medicine. Licensed under Apache 2.0.
+Made with help from an AI coding tool (Claude). Not affiliated with ClinicalTrials.gov, PubMed or the U.S. National
+Library of Medicine. The globe's outline is Natural Earth, through world-atlas. Licensed under Apache 2.0.

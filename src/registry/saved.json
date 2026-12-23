@@ -109,6 +109,23 @@
        "status": "RECRUITING"
       }
      ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Migraine",
+      "Migraine With Aura",
+      "Migraine Without Aura",
+      "Chronic Migraine"
+     ]
+    }
+   },
+   "derivedSection": {
+    "interventionBrowseModule": {
+     "meshes": [
+      {
+       "term": "rimegepant sulfate"
+      }
+     ]
     }
    }
   },
@@ -236,6 +253,20 @@
        "state": "Roma",
        "country": "Italy",
        "status": "RECRUITING"
+      }
+     ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Chronic Migraine"
+     ]
+    }
+   },
+   "derivedSection": {
+    "interventionBrowseModule": {
+     "meshes": [
+      {
+       "term": "atogepant"
       }
      ]
     }
@@ -431,6 +462,23 @@
        "status": "RECRUITING"
       }
      ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Menstrual Migraine"
+     ]
+    }
+   },
+   "derivedSection": {
+    "interventionBrowseModule": {
+     "meshes": [
+      {
+       "term": "rimegepant sulfate"
+      },
+      {
+       "term": "Standard of Care"
+      }
+     ]
     }
    }
   },
@@ -575,6 +623,24 @@
        "status": "RECRUITING"
       }
      ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Multiple Sclerosis",
+      "Alzheimer Disease",
+      "Parkinson Disease",
+      "Migraine",
+      "Headache Disorders"
+     ]
+    }
+   },
+   "derivedSection": {
+    "interventionBrowseModule": {
+     "meshes": [
+      {
+       "term": "Tomography, Optical Coherence"
+      }
+     ]
     }
    }
   },
@@ -669,6 +735,21 @@
        "state": "Sicily",
        "country": "Italy",
        "status": "RECRUITING"
+      }
+     ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Chronic and Episodic Headache",
+      "Headache Disorders"
+     ]
+    }
+   },
+   "derivedSection": {
+    "interventionBrowseModule": {
+     "meshes": [
+      {
+       "term": "Neuropsychological Tests"
       }
      ]
     }
@@ -834,6 +915,20 @@
        "status": "RECRUITING"
       }
      ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Migraine"
+     ]
+    }
+   },
+   "derivedSection": {
+    "interventionBrowseModule": {
+     "meshes": [
+      {
+       "term": "rimegepant sulfate"
+      }
+     ]
     }
    }
   },
@@ -959,6 +1054,18 @@
        "status": "RECRUITING"
       }
      ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Vertigo",
+      "Meniere's Disease",
+      "Vestibular Migraine"
+     ]
+    }
+   },
+   "derivedSection": {
+    "interventionBrowseModule": {
+     "meshes": []
     }
    }
   },
@@ -1059,6 +1166,23 @@
        "state": "RM",
        "country": "Italy",
        "status": "RECRUITING"
+      }
+     ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Drug Resistant Epilepsy",
+      "Autism Spectrum Disorder",
+      "Chronic Migraine",
+      "Brain Tumor, Pediatric"
+     ]
+    }
+   },
+   "derivedSection": {
+    "interventionBrowseModule": {
+     "meshes": [
+      {
+       "term": "Diet, Ketogenic"
       }
      ]
     }
@@ -1219,6 +1343,20 @@
        "status": "RECRUITING"
       }
      ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Migraine"
+     ]
+    }
+   },
+   "derivedSection": {
+    "interventionBrowseModule": {
+     "meshes": [
+      {
+       "term": "eptinezumab"
+      }
+     ]
     }
    }
   },
@@ -1321,6 +1459,22 @@
        "status": "RECRUITING"
       }
      ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Migraine",
+      "Migraine With Aura",
+      "Migraine Without Aura"
+     ]
+    }
+   },
+   "derivedSection": {
+    "interventionBrowseModule": {
+     "meshes": [
+      {
+       "term": "rimegepant sulfate"
+      }
+     ]
     }
    }
   },
@@ -1418,6 +1572,16 @@
        "status": "RECRUITING"
       }
      ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Migraine"
+     ]
+    }
+   },
+   "derivedSection": {
+    "interventionBrowseModule": {
+     "meshes": []
     }
    }
   },
@@ -1496,6 +1660,16 @@
        "status": "RECRUITING"
       }
      ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Chronic Migraine Headache"
+     ]
+    }
+   },
+   "derivedSection": {
+    "interventionBrowseModule": {
+     "meshes": []
     }
    }
   }

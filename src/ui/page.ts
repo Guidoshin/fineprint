@@ -2,11 +2,11 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { Registry } from '../ai/tools.ts';
-import type { Lang, Strings } from '../i18n/strings.ts';
+import type { Lang, Words } from '../i18n/strings.ts';
 import type { Study } from '../registry/types.ts';
 
 export interface Page {
-  t: Strings;
+  t: Words;
   lang: Lang;
   registry: Registry;
   example: boolean;

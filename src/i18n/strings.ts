@@ -1,10 +1,15 @@
-// The page's words, in the five languages AI Connect ships. English is the source. The other four were drafted with
-// AI help and need a native reader before launch.
+// The page's words, in the five languages AI Connect ships and in Italian. English is the source. The others were
+// drafted with AI help and need a native reader before launch.
 
-export type Lang = 'en' | 'fr' | 'he' | 'ar' | 'zh';
+import { it } from './it.ts';
+import { MAP_STRINGS } from './mapStrings.ts';
+import type { MapStrings } from './mapStrings.ts';
+
+export type Lang = 'en' | 'it' | 'fr' | 'he' | 'ar' | 'zh';
 
 export const LANGS: { code: Lang; name: string; dir: 'ltr' | 'rtl' }[] = [
   { code: 'en', name: 'English', dir: 'ltr' },
+  { code: 'it', name: 'Italiano', dir: 'ltr' },
   { code: 'fr', name: 'Français', dir: 'ltr' },
   { code: 'he', name: 'עברית', dir: 'rtl' },
   { code: 'ar', name: 'العربية', dir: 'rtl' },
@@ -27,6 +32,7 @@ const en = {
   notAdvice: 'Fine Print explains public records. It can’t tell you whether you qualify or what to do. A study team or your doctor can.',
   newSearch: 'New search', loading: 'Searching the registry', loadingStudy: 'Opening the record',
   failed: 'ClinicalTrials.gov didn’t answer. Check your connection and try again.', retry: 'Try again',
+  recruitingOne: '1 recruiting',
   recruiting: '{n} recruiting', inPlace: '{condition}, {place}',
   none: 'No study is recruiting for this. Try a broader condition or a larger area.',
   showing: 'The first {n} are listed here. Add a city or a more exact condition to narrow it down.',
@@ -77,6 +83,7 @@ const fr: Strings = {
   notAdvice: 'Fine Print explique des fiches publiques. Il ne peut pas dire si vous êtes éligible ni quoi faire. Une équipe d’étude ou votre médecin le peut.',
   newSearch: 'Nouvelle recherche', loading: 'Recherche dans le registre', loadingStudy: 'Ouverture de la fiche',
   failed: 'ClinicalTrials.gov n’a pas répondu. Vérifiez votre connexion et réessayez.', retry: 'Réessayer',
+  recruitingOne: '1 recrute',
   recruiting: '{n} recrutent', inPlace: '{condition}, {place}',
   none: 'Aucune étude ne recrute. Essayez une maladie plus générale ou une zone plus large.',
   showing: 'Les {n} premières sont listées ici. Ajoutez une ville ou une maladie plus précise pour affiner.',
@@ -125,6 +132,7 @@ const ar: Strings = {
   notAdvice: 'يشرح Fine Print سجلات عامة. لا يمكنه أن يخبرك إن كنت مؤهلًا أو ماذا تفعل. فريق الدراسة أو طبيبك يمكنه ذلك.',
   newSearch: 'بحث جديد', loading: 'جارٍ البحث في السجل', loadingStudy: 'جارٍ فتح السجل',
   failed: 'لم يستجب ClinicalTrials.gov. تحقق من اتصالك وحاول مجددًا.', retry: 'حاول مجددًا',
+  recruitingOne: 'دراسة واحدة تستقبل مشاركين',
   recruiting: '{n} تستقبل مشاركين', inPlace: '{condition}، {place}',
   none: 'لا توجد دراسة تستقبل مشاركين. جرّب حالة أعم أو منطقة أوسع.',
   showing: 'تظهر هنا أول {n}. أضف مدينة أو حالة أدق لتضييق النتائج.',
@@ -173,6 +181,7 @@ const he: Strings = {
   notAdvice: 'Fine Print מסביר רשומות ציבוריות. הוא לא יכול לומר אם אתם מתאימים או מה לעשות. צוות המחקר או הרופא שלכם יכולים.',
   newSearch: 'חיפוש חדש', loading: 'מחפש במאגר', loadingStudy: 'פותח את הרשומה',
   failed: 'ClinicalTrials.gov לא ענה. בדקו את החיבור ונסו שוב.', retry: 'לנסות שוב',
+  recruitingOne: 'מחקר אחד מגייס',
   recruiting: '{n} מגייסים', inPlace: '{condition}, {place}',
   none: 'אין מחקר שמגייס כרגע. נסו מצב כללי יותר או אזור רחב יותר.',
   showing: 'כאן מופיעים {n} הראשונים. הוסיפו עיר או מצב מדויק יותר כדי לצמצם.',
@@ -221,6 +230,7 @@ const zh: Strings = {
   notAdvice: 'Fine Print 解释公开记录，无法判断你是否符合条件或该怎么做。研究团队或你的医生可以。',
   newSearch: '重新搜索', loading: '正在搜索登记库', loadingStudy: '正在打开记录',
   failed: 'ClinicalTrials.gov 没有响应。请检查网络后重试。', retry: '重试',
+  recruitingOne: '1 项正在招募',
   recruiting: '{n} 项正在招募', inPlace: '{condition}，{place}',
   none: '没有正在招募的研究。试试更宽泛的疾病或更大的区域。',
   showing: '这里列出前 {n} 项。加上城市或更准确的疾病名称可缩小范围。',
@@ -254,8 +264,24 @@ const zh: Strings = {
   labelAge: '年龄', labelCity: '城市', labelHistory: '偏头痛病史', labelMedicine: '用药',
 };
 
-export const STRINGS: Record<Lang, Strings> = { en, fr, he, ar, zh };
+// Everything the page says in one language.
+export type Words = Strings & MapStrings;
+
+export const STRINGS: Record<Lang, Words> = {
+  en: { ...en, ...MAP_STRINGS.en }, it: { ...it, ...MAP_STRINGS.it }, fr: { ...fr, ...MAP_STRINGS.fr },
+  he: { ...he, ...MAP_STRINGS.he }, ar: { ...ar, ...MAP_STRINGS.ar }, zh: { ...zh, ...MAP_STRINGS.zh },
+};
 
 export function fill(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (whole, name: string) => String(values[name] ?? whole));
+}
+
+// A number as the language writes it, always in the digits the rest of the page uses.
+export function count(number: number, lang: Lang): string {
+  return new Intl.NumberFormat(`${lang}-u-nu-latn`, { useGrouping: 'always' }).format(number);
+}
+
+// What a visitor typed, to start a line with.
+export function capital(text: string, lang: Lang): string {
+  return text.charAt(0).toLocaleUpperCase(lang) + text.slice(1);
 }

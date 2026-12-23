@@ -1,13 +1,17 @@
 // The first screen. The search works with no account. The leaflet beside it is a real record, with one line lit and
 // put into plain words, which is all the site does.
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { FormEvent } from 'react';
 import { QUOTES } from '../ai/example.ts';
 import { KINDS } from '../ai/reading.ts';
 import { setStage } from '../ai/stage.ts';
+import { offeredIn } from '../i18n/conditions.ts';
+import { queryFrom } from '../i18n/query.ts';
+import { count, fill } from '../i18n/strings.ts';
 import { EXAMPLE_ID, savedResult, savedStudy } from '../registry/registry.ts';
 import type { SearchQuery } from '../registry/types.ts';
+import totals from '../world/totals.json';
 import { Logo } from './Logo.tsx';
 import { usePage } from './page.ts';
 import type { Page } from './page.ts';
@@ -21,6 +25,22 @@ export async function runSearch(registry: Page['registry'], query: SearchQuery):
   } catch {
     setStage({ stage: { view: 'failed', query } });
   }
+}
+
+// The condition field. In Italian it offers the names it can turn into the registry's English.
+export function ConditionInput({ value, onChange, required }: {
+  value: string; onChange: (value: string) => void; required?: boolean;
+}) {
+  const { t, lang } = usePage();
+  const id = useId();
+  const offered = offeredIn(lang);
+  return (
+    <>
+      <input value={value} onChange={(event) => onChange(event.target.value)} required={required}
+        placeholder={t.conditionHint} autoComplete="off" dir="auto" {...(offered.length > 0 ? { list: id } : {})} />
+      {offered.length > 0 ? <datalist id={id}>{offered.map((name) => <option key={name} value={name} />)}</datalist> : null}
+    </>
+  );
 }
 
 function Leaflet() {
@@ -73,16 +93,16 @@ function InOut() {
   );
 }
 
-export function Home() {
+export function Home({ openMap }: { openMap: () => void }) {
   const { t, lang, registry, startExample } = usePage();
   const [condition, setCondition] = useState('');
   const [place, setPlace] = useState('');
   const find = (event: FormEvent) => {
     event.preventDefault();
-    void runSearch(registry, { condition, place });
+    void runSearch(registry, queryFrom(condition, place, lang));
   };
   const rows = [
-    [t.toRegistry, t.toRegistryWhat], [t.toAi, t.toAiWhat], [t.toTeam, t.toTeamWhat],
+    [t.toRegistry, t.toRegistryWhat], [t.toAi, t.toAiWhat], [t.toTeam, t.toTeamWhat], [t.toPubmed, t.toPubmedWhat],
   ];
   return (
     <main>
@@ -93,8 +113,7 @@ export function Home() {
           <form className="search" onSubmit={find}>
             <label>
               {t.condition}
-              <input value={condition} onChange={(event) => setCondition(event.target.value)} required
-                placeholder={t.conditionHint} autoComplete="off" dir="auto" />
+              <ConditionInput value={condition} onChange={setCondition} required />
             </label>
             <label>
               {t.place}
@@ -111,6 +130,10 @@ export function Home() {
         <Leaflet />
       </section>
       <InOut />
+      <section className="to-map">
+        <h2>{fill(t.homeMap, { n: count(totals.studies, lang), m: totals.countries })}</h2>
+        <button type="button" className="main" onClick={openMap}>{t.openMap}</button>
+      </section>
       <section className="leaves">
         <h2>{t.leaves}</h2>
         <dl>

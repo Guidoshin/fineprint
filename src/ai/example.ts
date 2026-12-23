@@ -14,6 +14,7 @@ export const QUOTES: { kind: Kind; quote: string; plain: Record<Lang, string> }[
     kind: 'involves', quote: 'Matching placebo oral disintegrating tablets for 7 days',
     plain: {
       en: 'You might be given a placebo: tablets that look the same and contain no medicine.',
+      it: 'Potresti ricevere un placebo: compresse identiche, ma senza farmaco.',
       fr: 'Vous pourriez recevoir un placebo : des comprimés identiques, sans médicament.',
       ar: 'قد تحصلين على دواء وهمي: أقراص تبدو مماثلة ولا تحتوي على دواء.',
       he: 'ייתכן שתקבלי פלצבו: טבליות שנראות זהות ואין בהן תרופה.',
@@ -24,6 +25,7 @@ export const QUOTES: { kind: Kind; quote: string; plain: Record<Lang, string> }[
     kind: 'fits', quote: 'IN WOMEN PARTICIPANTS 18 TO 45 YEARS OF AGE',
     plain: {
       en: 'It’s for women aged 18 to 45. You said you’re 34.',
+      it: 'È per donne dai 18 ai 45 anni. Hai detto di averne 34.',
       fr: 'L’étude s’adresse aux femmes de 18 à 45 ans. Vous avez dit avoir 34 ans.',
       ar: 'الدراسة للنساء بين 18 و45 عامًا. ذكرتِ أن عمرك 34.',
       he: 'המחקר מיועד לנשים בנות 18 עד 45. אמרת שאת בת 34.',
@@ -34,6 +36,7 @@ export const QUOTES: { kind: Kind; quote: string; plain: Record<Lang, string> }[
     kind: 'fits', quote: 'A minimum 1-year history of migraine (with or without aura)',
     plain: {
       en: 'You need at least a year of migraines. You’ve had them for about two.',
+      it: 'Serve almeno un anno di emicrania. Tu ne soffri da circa due.',
       fr: 'Il faut au moins un an de migraines. Vous en avez depuis environ deux ans.',
       ar: 'يلزم سنة على الأقل من الصداع النصفي. لديك نحو عامين.',
       he: 'נדרשת לפחות שנה של מיגרנות. אצלך זה כבר כשנתיים.',
@@ -44,6 +47,7 @@ export const QUOTES: { kind: Kind; quote: string; plain: Record<Lang, string> }[
     kind: 'check', quote: 'the medication dose must be stable for at least 3 months prior to the Screening visit',
     plain: {
       en: 'If propranolol is a daily preventive for you, the dose has to be steady for three months first. You’re at two.',
+      it: 'Se prendi il propranololo ogni giorno come prevenzione, la dose deve essere stabile da tre mesi. Tu sei a due.',
       fr: 'Si le propranolol est votre traitement de fond, la dose doit être stable depuis trois mois. Vous en êtes à deux.',
       ar: 'إذا كان البروبرانولول علاجًا وقائيًا يوميًا لك، فيجب أن تثبت الجرعة ثلاثة أشهر. مضى شهران.',
       he: 'אם הפרופרנולול הוא טיפול מונע יומי, המינון צריך להיות יציב שלושה חודשים. אצלך עברו חודשיים.',
@@ -54,6 +58,7 @@ export const QUOTES: { kind: Kind; quote: string; plain: Record<Lang, string> }[
     kind: 'check', quote: 'regular menstrual cycles ≥24 days and ≤34 days',
     plain: {
       en: 'Your cycle needs to be regular, between 24 and 34 days. You didn’t mention yours.',
+      it: 'Il ciclo deve essere regolare, tra 24 e 34 giorni. Non hai detto com’è il tuo.',
       fr: 'Votre cycle doit être régulier, entre 24 et 34 jours. Vous n’en avez pas parlé.',
       ar: 'يجب أن تكون دورتك منتظمة، بين 24 و34 يومًا. لم تذكري مدتها.',
       he: 'המחזור צריך להיות סדיר, בין 24 ל-34 ימים. לא ציינת את שלך.',
@@ -64,6 +69,7 @@ export const QUOTES: { kind: Kind; quote: string; plain: Record<Lang, string> }[
     kind: 'blocks', quote: 'Greater than 6 migraine days per month that are outside of the perimenstrual period',
     plain: {
       en: 'More than six migraine days a month outside your period would rule you out.',
+      it: 'Più di sei giorni di emicrania al mese fuori dal periodo del ciclo ti escluderebbero.',
       fr: 'Plus de six jours de migraine par mois en dehors de vos règles vous excluraient.',
       ar: 'أكثر من ستة أيام صداع نصفي شهريًا خارج فترة الدورة قد يستبعدك.',
       he: 'יותר משישה ימי מיגרנה בחודש מחוץ לתקופת המחזור יפסלו אותך.',
@@ -74,6 +80,7 @@ export const QUOTES: { kind: Kind; quote: string; plain: Record<Lang, string> }[
     kind: 'gap', quote: '(including endocrine and gynecological eg, severe dysmenorrhea',
     plain: {
       en: 'The official list stops mid-sentence here. Ask the team for the full list of exclusions.',
+      it: 'L’elenco ufficiale si interrompe qui, a metà frase. Chiedi all’équipe l’elenco completo delle esclusioni.',
       fr: 'La liste officielle s’arrête ici en pleine phrase. Demandez à l’équipe la liste complète.',
       ar: 'تتوقف القائمة الرسمية هنا في منتصف الجملة. اطلبي من الفريق القائمة الكاملة.',
       he: 'הרשימה הרשמית נקטעת כאן באמצע משפט. בקשי מהצוות את הרשימה המלאה.',

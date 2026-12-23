@@ -6,6 +6,7 @@ import { AiConnect } from '@tensorpass/aiconnect';
 import { AiConnectProvider } from '@tensorpass/aiconnect-react';
 import { createExampleClient, exampleRegistry } from '../ai/example.ts';
 import { resetStage } from '../ai/stage.ts';
+import { AI_CONNECT_IT } from '../i18n/aiConnectIt.ts';
 import { LANGS, STRINGS } from '../i18n/strings.ts';
 import type { Lang } from '../i18n/strings.ts';
 import { getStudy, search } from '../registry/registry.ts';
@@ -49,8 +50,9 @@ export function App() {
 
   const controls = (
     <div className="controls">
-      <label>
+      <label className="language">
         <span className="hidden">{t.language}</span>
+        <span className="language-code" aria-hidden="true">{lang.toUpperCase()}</span>
         <select value={lang} onChange={(event) => setLang(event.target.value as Lang)}>
           {LANGS.map(({ code, name }) => <option key={code} value={code}>{name}</option>)}
         </select>
@@ -61,7 +63,8 @@ export function App() {
 
   return (
     <PageContext.Provider value={page}>
-      <AiConnectProvider key={example ? `example-${lang}` : 'live'} client={client} locale={lang}>
+      <AiConnectProvider key={example ? `example-${lang}` : 'live'} client={client}
+        {...(lang === 'it' ? AI_CONNECT_IT : { locale: lang })}>
         {PREVIEW ? (
           <p className="preview-note">
             Preview: every search shows the saved results for migraine in Italy. The real site searches live.

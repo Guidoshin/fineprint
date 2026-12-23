@@ -41,14 +41,23 @@ export interface Study {
   updated: string;
   sites: Site[];
   contact: Contact | null;
+  conditions: string[];
+  medicines: string[];
   sections: Section[];
   // The registry cuts long criteria short. True when the list ends inside an open bracket.
   criteriaCutOff: boolean;
 }
 
 export interface SearchQuery {
+  // English words, since the registry is in English.
   condition: string;
   place: string;
+  // The registry's own name of a country, which keeps Georgia the country apart from Georgia the state.
+  country?: string;
+  // A city chosen on the map, by its English name.
+  city?: string;
+  // What the visitor typed or chose, in their language, for the page to repeat.
+  asked?: { condition: string; place: string };
 }
 
 export interface SearchResult {
@@ -60,4 +69,5 @@ export interface SearchResult {
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export interface RawStudy {
   protocolSection: Record<string, any>;
+  derivedSection?: Record<string, any>;
 }

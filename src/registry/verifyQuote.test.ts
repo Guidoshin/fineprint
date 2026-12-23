@@ -40,17 +40,17 @@ describe('parse', () => {
     expect(endsInsideBracket('Any condition (such as asthma).')).toBe(false);
   });
   it('lists the sites of the place first, without accents', () => {
-    expect(sitesIn(study, 'bologna').map((site) => site.city)).toEqual(['Bologna']);
-    expect(sitesIn(study, 'Nowhere')).toBe(study.sites);
+    expect(sitesIn(study, { place: 'bologna' }).map((site) => site.city)).toEqual(['Bologna']);
+    expect(sitesIn(study, { place: 'Nowhere' })).toBe(study.sites);
   });
   it('leaves out a site that does not recruit yet', () => {
     const site = { facility: 'A', city: 'Bologna', state: '', country: 'Italy', status: 'NOT_YET_RECRUITING' };
     const two = { ...study, sites: [site, { ...site, city: 'Milan', status: 'RECRUITING' }] };
-    expect(openSitesIn(two, 'Italy').map(({ city }) => city)).toEqual(['Milan']);
-    expect(openSitesIn(two, 'Bologna').map(({ city }) => city)).toEqual(['Bologna']);
+    expect(openSitesIn(two, { place: 'Italy' }).map(({ city }) => city)).toEqual(['Milan']);
+    expect(openSitesIn(two, { place: 'Bologna' }).map(({ city }) => city)).toEqual(['Bologna']);
   });
   it('needs every part of the place to match', () => {
-    expect(sitesIn(study, 'Bologna, Italy').map(({ city }) => city)).toEqual(['Bologna']);
+    expect(sitesIn(study, { place: 'Bologna, Italy' }).map(({ city }) => city)).toEqual(['Bologna']);
   });
   it('asks for a site that recruits in the place, and reads the place as words', () => {
     const asked = new URL(searchAddress({ condition: 'asthma', place: 'New York") OR (, United States' }));

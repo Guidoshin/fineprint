@@ -5,23 +5,34 @@ import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import type { ChatTurn } from '@tensorpass/aiconnect-react';
 import { setStage, useStage } from '../ai/stage.ts';
-import { fill } from '../i18n/strings.ts';
-import type { Strings } from '../i18n/strings.ts';
+import { capital, count, fill } from '../i18n/strings.ts';
+import type { Lang, Strings } from '../i18n/strings.ts';
 import { openSitesIn, sitesIn } from '../registry/parse.ts';
+import type { Area } from '../registry/parse.ts';
 import type { Block, SearchResult, Study } from '../registry/types.ts';
 import type { TracedPoint } from '../ai/reading.ts';
+import { cityLabel, cityName } from '../world/cities.ts';
+import { Papers } from './Papers.tsx';
 import { runSearch } from './Home.tsx';
 import { Working } from './Logo.tsx';
 import { tracedPoints } from './latestReading.ts';
 import { usePage, useStudy } from './page.ts';
 
-const age = (value: string) => value.replace(/ Years?$/, '');
+// An age as the page writes it. The registry gives years, and months or less for small children.
+function age(value: string, lang: Lang): string {
+  const [, number, unit] = /^(\d+) (Year|Month|Week|Day)s?$/.exec(value) ?? [];
+  if (!number || !unit || unit === 'Year') {
+    return number ?? value;
+  }
+  return new Intl.NumberFormat(`${lang}-u-nu-latn`, { style: 'unit', unit: unit.toLowerCase(), unitDisplay: 'long' })
+    .format(Number(number));
+}
 
-function whoOf(study: Study, t: Strings): string {
+function whoOf(study: Study, t: Strings, lang: Lang): string {
   const sex = { FEMALE: t.women, MALE: t.men, ALL: t.everyone }[study.sex];
   const { minAge, maxAge } = study;
-  const ages = minAge && maxAge ? fill(t.years, { a: age(minAge), b: age(maxAge) })
-    : minAge ? fill(t.from, { a: age(minAge) }) : maxAge ? fill(t.upTo, { a: age(maxAge) }) : t.anyAge;
+  const ages = minAge && maxAge ? fill(t.years, { a: age(minAge, lang), b: age(maxAge, lang) })
+    : minAge ? fill(t.from, { a: age(minAge, lang) }) : maxAge ? fill(t.upTo, { a: age(maxAge, lang) }) : t.anyAge;
   return `${sex}, ${ages}`;
 }
 
@@ -32,23 +43,23 @@ function stageOf(study: Study, t: Strings): string {
   return study.phase ? fill(t.phase, { n: study.phase }) : t.trial;
 }
 
-function citiesOf(study: Study, place: string): string {
-  const cities = [...new Set(openSitesIn(study, place).map((site) => site.city))];
+function citiesOf(study: Study, area: Area, lang: Lang): string {
+  const cities = [...new Set(openSitesIn(study, area).map((site) => cityLabel(cityName(site.city), lang)))];
   return cities.length > 3 ? `${cities.slice(0, 3).join(', ')} +${cities.length - 3}` : cities.join(', ') || '?';
 }
 
 function Results({ result }: { result: SearchResult }) {
   const { t, lang } = usePage();
-  const { condition, place } = result.query;
+  const { condition, place } = result.query.asked ?? result.query;
   const date = (value: string) => (value
     ? new Date(value).toLocaleDateString(lang, { month: 'short', year: 'numeric' }) : '?');
   return (
     <section className="results">
       <h2>
-        {fill(t.recruiting, { n: result.total })}
-        <span dir="auto">{place ? fill(t.inPlace, { condition, place }) : condition}</span>
+        {result.total === 1 ? t.recruitingOne : fill(t.recruiting, { n: count(result.total, lang) })}
+        <span dir="auto">{capital(place ? fill(t.inPlace, { condition, place }) : condition, lang)}</span>
       </h2>
-      {result.total === 0 ? <p>{t.none}</p> : null}
+      {result.total === 0 ? <p>{t.none}{lang === 'en' ? '' : ` ${t.registryEnglish}`}</p> : null}
       {result.total > result.studies.length
         ? <p className="small">{fill(t.showing, { n: result.studies.length })}</p> : null}
       <ol>
@@ -57,8 +68,8 @@ function Results({ result }: { result: SearchResult }) {
             <button type="button" onClick={() => setStage({ stage: { view: 'study', id: study.id }, active: null })}>
               <span className="study-title" dir="ltr" lang="en">{study.title}</span>
               <span className="facts">
-                <span><i>{t.who}</i>{whoOf(study, t)}</span>
-                <span><i>{t.where}</i><bdi>{citiesOf(study, place)}</bdi></span>
+                <span><i>{t.who}</i>{whoOf(study, t, lang)}</span>
+                <span><i>{t.where}</i><bdi>{citiesOf(study, result.query, lang)}</bdi></span>
                 <span><i>{t.stage}</i>{stageOf(study, t)}</span>
                 <span><i>{t.updated}</i>{date(study.updated)}</span>
               </span>
@@ -101,8 +112,7 @@ function RecordOf({ study, turns }: { study: Study; turns: ChatTurn[] }) {
   const { t } = usePage();
   const { result, active } = useStage();
   const points = tracedPoints(study, turns);
-  const place = result?.query.place ?? '';
-  const sites = sitesIn(study, place);
+  const sites = sitesIn(study, result?.query ?? { place: '' });
   return (
     <article className="record">
       <div className="record-tools">
@@ -145,6 +155,7 @@ function RecordOf({ study, turns }: { study: Study; turns: ChatTurn[] }) {
           </section>
         ) : null}
       </div>
+      <Papers key={study.id} study={study} query={result?.query} />
     </article>
   );
 }

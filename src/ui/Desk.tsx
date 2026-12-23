@@ -1,11 +1,12 @@
 // The desk holds one conversation and the two sides that share it: plain words, and the record.
 
-import { useEffect, useMemo, useRef } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { useAiChat, useAiConnect } from '@tensorpass/aiconnect-react';
 import type { ChatTurn } from '@tensorpass/aiconnect-react';
 import { SYSTEM } from '../ai/instructions.ts';
 import { resetStage, setStage, useStage } from '../ai/stage.ts';
+import type { Stage } from '../ai/stage.ts';
 import { APPROVAL, createTools } from '../ai/tools.ts';
 import { fill } from '../i18n/strings.ts';
 import { EXAMPLE_ID, savedResult } from '../registry/registry.ts';
@@ -15,6 +16,9 @@ import { usePage } from './page.ts';
 import { RecordSide } from './RecordSide.tsx';
 import { Thread } from './Thread.tsx';
 import { Voice } from './Voice.tsx';
+
+// The map brings the world's outline and counts, so it loads when someone opens it.
+const MapView = lazy(() => import('./MapView.tsx'));
 
 // The study the conversation spoke about last, for a page that takes its conversation back after a reload.
 function lastStudy(turns: ChatTurn[]): string | null {
@@ -56,12 +60,34 @@ export function Desk({ controls }: { controls: ReactNode }) {
     resetStage();
   };
 
+  // Search and Map are two ways to the same studies. Going to the map and back keeps what was open.
+  const before = useRef<Stage>({ view: 'home' });
+  const openMap = () => {
+    if (example) {
+      startAgain();
+      before.current = { view: 'home' };
+    } else if (stage.view !== 'map') {
+      before.current = stage;
+    }
+    setStage({ stage: { view: 'map' }, active: null });
+  };
+  const openSearch = () => {
+    if (stage.view === 'map') {
+      setStage({ stage: before.current });
+    }
+  };
+
   const home = stage.view === 'home';
+  const onMap = stage.view === 'map';
   return (
-    <div className={home ? 'page' : 'page working'}>
+    <div className={home ? 'page' : onMap ? 'page working with-map' : 'page working'}>
       <header className="bar">
         <button type="button" className="wordmark" onClick={startAgain}><Logo /></button>
-        {!home && !example && state.status === 'connected'
+        <nav className="ways">
+          <button type="button" aria-current={onMap ? undefined : 'page'} onClick={openSearch}>{t.navSearch}</button>
+          <button type="button" aria-current={onMap ? 'page' : undefined} onClick={openMap}>{t.navMap}</button>
+        </nav>
+        {!home && !onMap && !example && state.status === 'connected'
           ? <p className="answering">{fill(t.answeredBy, { name: state.providerName })}</p> : null}
         {controls}
       </header>
@@ -71,7 +97,7 @@ export function Desk({ controls }: { controls: ReactNode }) {
           <button type="button" className="link" onClick={startAgain}>{t.leaveExample}</button>
         </p>
       ) : null}
-      {home ? <Home /> : (
+      {home ? <Home openMap={openMap} /> : onMap ? <Suspense fallback={null}><MapView /></Suspense> : (
         <main className="desk" data-side={side}>
           <div className="sides" role="group">
             <button type="button" aria-pressed={side === 'plain'} onClick={() => setStage({ side: 'plain' })}>

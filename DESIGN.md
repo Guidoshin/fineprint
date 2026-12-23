@@ -35,6 +35,19 @@ where the simpler search listed 40.
 **7. Nothing private in the address bar.** A condition in a URL ends up in histories and logs. The page keeps it in
 memory instead.
 
+**8. A map for people who can travel, or can't.** The registry can't be browsed by place. The map counts the studies with
+an open site in each country and city, and choosing one opens exactly those studies. The globe draws no borders and no
+shaded countries: a circle's area is the count, so a large country doesn't look busier than it is. The bars beside it
+hold the same numbers. The pink line ties a country's name to its circle, as it ties a statement to its source.
+
+**9. One city, two names.** Study teams type their own city, so the registry holds both Rome and Roma. A search for breast
+cancer in Rome found 27 studies on 23 December 2026. Asking for both names finds 65. The same goes for Milan, Turin,
+Munich and others.
+
+**10. Papers on request.** A study's published papers come from PubMed when the visitor presses a button that says what it
+sends. Reviews appear only for a medicine, with its name in the paper's title. Looser searches brought papers that had
+nothing to do with the study.
+
 ## Brand
 
 **Personality:** a careful friend who has read the whole leaflet. Exact, calm and on your side.
@@ -53,7 +66,9 @@ record are tied together, and nowhere else. AI Connect's window takes the same i
 
 ## Languages and themes
 
-The page ships in the five languages AI Connect ships. In Hebrew and Arabic the whole layout mirrors, including the line
+The page ships in the five languages AI Connect ships, and in Italian. Its Italian form understands Italian names of
+conditions, countries and cities, and searches the English registry with the right words. AI Connect's window has no
+Italian yet, so the site passes its own. In Hebrew and Arabic the whole layout mirrors, including the line
 across the seam. The record stays in English and left to right, because it is the source. Dark mode is a second ink, not
 an inverted page.
 

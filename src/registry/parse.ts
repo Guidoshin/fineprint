@@ -1,7 +1,8 @@
 // Turns a registry study into the record the page prints. The words are never changed, only split into blocks, so a
 // quote can be checked against exactly what the visitor reads.
 
-import type { Block, RawStudy, Section, Study } from './types.ts';
+import { cityName, namesOf } from '../world/cities.ts';
+import type { Block, RawStudy, SearchQuery, Section, Study } from './types.ts';
 
 const LIST_ITEM = /^\s*(?:(\d+[.)])|[*•-])\s+/;
 const HEADING = /^[^.]{3,60}:$/;
@@ -44,6 +45,26 @@ function phaseOf(design: RawStudy['protocolSection']): string | null {
     : phases.map((phase) => phase.replace('EARLY_PHASE1', 'Early 1').replace('PHASE', '')).join('/');
 }
 
+const words = (text: string): string[] => [...(text.toLowerCase().match(/\p{L}[\p{L}\p{N}-]{3,}/gu) ?? [])];
+
+// The medicines a study tests, for a search of published papers. A team may write "Rimegepant 75 mg ODT" where the
+// registry's index says "rimegepant sulfate", so the words both share name the medicine. Other kinds of treatment are
+// left out: their names are too general to find papers about them.
+function medicinesOf({ protocolSection, derivedSection }: RawStudy): string[] {
+  const terms: string[] = (derivedSection?.interventionBrowseModule?.meshes ?? [])
+    .map(({ term }: { term?: string }) => term ?? '');
+  const given: string[] = (protocolSection.armsInterventionsModule?.interventions ?? [])
+    .filter(({ type }: { type?: string }) => type === 'DRUG' || type === 'BIOLOGICAL')
+    .map(({ name }: { name?: string }) => name ?? '')
+    .filter((name: string) => name && !/placebo|standard|usual care|sham|control|vehicle|saline/i.test(name));
+  return [...new Set(given.flatMap((name) => {
+    const own = words(name);
+    const shared = terms.map((term) => words(term).filter((word) => own.includes(word))).find((found) => found.length > 0);
+    const found = shared ?? (own.length <= 2 ? own : []);
+    return found.length > 0 ? [found.join(' ')] : [];
+  }))];
+}
+
 export function parseStudy(raw: RawStudy): Study {
   const p = raw.protocolSection;
   const id: string = p.identificationModule.nctId;
@@ -83,6 +104,8 @@ export function parseStudy(raw: RawStudy): Study {
     maxAge: eligibility.maximumAge ?? null,
     updated: p.statusModule?.lastUpdatePostDateStruct?.date ?? '',
     sites,
+    conditions: p.conditionsModule?.conditions ?? [],
+    medicines: medicinesOf(raw),
     contact: central ? { name: central.name, phone: central.phone, email: central.email } : null,
     sections,
     criteriaCutOff: endsInsideBracket(criteria),
@@ -91,20 +114,27 @@ export function parseStudy(raw: RawStudy): Study {
 
 const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
+// Where a search looked. Either part may be missing.
+export type Area = Pick<SearchQuery, 'place' | 'country' | 'city'>;
+
 // The study's sites in the place the visitor named, or all of them when none matches the words.
-export function sitesIn(study: Study, place: string): Study['sites'] {
-  const words = fold(place).split(',').map((word) => word.trim()).filter(Boolean);
+export function sitesIn(study: Study, { place, country, city }: Area): Study['sites'] {
+  const asked = place.split(',').map((word) => word.trim()).filter(Boolean).map((word) => namesOf(word).map(fold));
   const near = study.sites.filter((site) => {
+    if (city) {
+      return cityName(site.city) === city && site.country === country;
+    }
     const address = fold(`${site.city} ${site.state} ${site.country}`);
-    return words.length > 0 && words.every((word) => address.includes(word));
+    return (asked.length > 0 || country) && (!country || site.country === country)
+      && asked.every((names) => names.some((name) => address.includes(name)));
   });
   return near.length > 0 ? near : study.sites;
 }
 
 // Of those, the sites a person can join now. A site with no status follows its study, which recruits. When none is
 // open, all of them come back, and the record says each one's status.
-export function openSitesIn(study: Study, place: string): Study['sites'] {
-  const sites = sitesIn(study, place);
+export function openSitesIn(study: Study, area: Area): Study['sites'] {
+  const sites = sitesIn(study, area);
   const open = sites.filter(({ status }) => status === null || status === 'RECRUITING');
   return open.length > 0 ? open : sites;
 }

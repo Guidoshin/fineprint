@@ -91,7 +91,7 @@ test('search works with no account, and a connected wallet reads the study with 
   await expect(page.getByText('1 of 2 statements are traced to the record.')).toBeVisible();
 });
 
-for (const lang of ['fr', 'he', 'ar', 'zh']) {
+for (const lang of ['it', 'fr', 'he', 'ar', 'zh']) {
   test(`the example traces every statement in ${lang}`, async ({ page }) => {
     await page.goto(`/?example&lang=${lang}&theme=light`);
     await expect(page.locator('.reading > .small')).toBeVisible({ timeout: 15000 });
@@ -99,3 +99,49 @@ for (const lang of ['fr', 'he', 'ar', 'zh']) {
     await expect(page.locator('.statement')).toHaveCount(7);
   });
 }
+
+test('an Italian visitor finds studies from the map', async ({ page }) => {
+  const asked: URL[] = [];
+  await page.route('https://clinicaltrials.gov/api/v2/studies?**', (route) => {
+    asked.push(new URL(route.request().url()));
+    return route.fulfill({ json: { totalCount: studies.length, studies }, headers: { 'access-control-allow-origin': '*' } });
+  });
+  await page.goto('/?lang=it&theme=light');
+  await page.getByRole('button', { name: 'Mappa', exact: true }).click();
+  await expect(page.getByText(/studi in 175 Paesi/)).toBeVisible();
+  expect(asked).toHaveLength(0);
+  await page.getByRole('button', { name: 'Emicrania', exact: true }).click();
+  await expect(page.getByText('Emicrania. Studi: 12. Paesi: 1')).toBeVisible();
+  expect(asked[0]!.searchParams.get('query.cond')).toBe('Migraine');
+
+  await page.getByRole('button', { name: /^Italia/ }).click();
+  await expect(page.locator('.dot.lit')).toHaveCount(1);
+  await expect(page.locator('.thread path')).toHaveAttribute('d', /^M/);
+  await page.getByRole('button', { name: 'Vedi gli studi' }).click();
+  await expect(page.getByRole('heading', { name: /12 studi aperti/ })).toContainText('Emicrania, Italia');
+  expect(asked.at(-1)!.searchParams.get('query.locn')).toContain('AREA[LocationCountry]"Italy"');
+  expect(page.url()).not.toContain('igr');
+
+  await page.getByRole('button', { name: 'Mappa', exact: true }).click();
+  await expect(page.locator('.country h2')).toHaveText('Italia');
+});
+
+test('nothing goes to PubMed until the visitor asks for papers', async ({ page }) => {
+  const asked: string[] = [];
+  await page.route('https://eutils.ncbi.nlm.nih.gov/**', (route) => {
+    const url = new URL(route.request().url());
+    asked.push(url.searchParams.get('term') ?? url.searchParams.get('id') ?? '');
+    const json = url.pathname.includes('esearch')
+      ? { esearchresult: asked.at(-1)!.includes('[si]') ? { count: '0', idlist: [] } : { count: '22', idlist: ['7'] } }
+      : { result: { 7: { title: 'Rimegepant: &lt;i&gt;A Review&lt;/i&gt;.', source: 'Drugs', pubdate: '2024 Jan' } } };
+    return route.fulfill({ json, headers: { 'access-control-allow-origin': '*' } });
+  });
+  await page.goto('/?example&lang=en&theme=light');
+  await expect(page.locator('.reading > .small')).toBeVisible({ timeout: 15000 });
+  expect(asked).toHaveLength(0);
+  await page.getByRole('button', { name: 'Look for papers on PubMed' }).click();
+  await expect(page.getByRole('heading', { name: 'Reviews of rimegepant for Migraine' })).toBeVisible();
+  await expect(page.locator('.papers-list a')).toHaveAttribute('href', 'https://pubmed.ncbi.nlm.nih.gov/7/');
+  await expect(page.getByRole('link', { name: 'See all 22 on PubMed' })).toBeVisible();
+  expect(asked[0]).toBe('NCT06641466[si]');
+});

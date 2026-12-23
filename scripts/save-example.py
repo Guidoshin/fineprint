@@ -21,7 +21,10 @@ for study in data['studies']:
     p['sponsorCollaboratorsModule'] = {'leadSponsor': p['sponsorCollaboratorsModule']['leadSponsor']}
     ids = p['identificationModule']
     p['identificationModule'] = {k: ids[k] for k in ('nctId', 'briefTitle', 'officialTitle') if k in ids}
-    out.append({'protocolSection': p})
+    p['conditionsModule'] = {'conditions': study['protocolSection'].get('conditionsModule', {}).get('conditions', [])}
+    terms = study.get('derivedSection', {}).get('interventionBrowseModule', {}).get('meshes', [])
+    out.append({'protocolSection': p,
+                'derivedSection': {'interventionBrowseModule': {'meshes': [{'term': m['term']} for m in terms]}}})
 json.dump({'savedOn': datetime.date.today().isoformat(), 'query': {'condition': 'Migraine', 'place': 'Italy'},
            'total': data['totalCount'], 'studies': out}, open(sys.argv[1], 'w'), ensure_ascii=False, indent=1)
 print(data['totalCount'], [s['protocolSection']['identificationModule']['nctId'] for s in out])

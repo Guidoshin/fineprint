@@ -3,7 +3,9 @@
 
 import type { ApprovalPolicy, ToolCallOptions, ToolDefinition, ToolSource } from '@tensorpass/aiconnect';
 import { openSitesIn } from '../registry/parse.ts';
+import type { Area } from '../registry/parse.ts';
 import type { SearchQuery, SearchResult, Study } from '../registry/types.ts';
+import { cityName } from '../world/cities.ts';
 import { KINDS, readPoints, trace } from './reading.ts';
 import { readMessage } from './message.ts';
 import { setStage } from './stage.ts';
@@ -99,11 +101,11 @@ export const APPROVAL: ApprovalPolicy = {
   mode: 'trust', rules: [{ tool: 'draft_message', effect: 'ask' }], timeoutMs: Infinity,
 };
 
-function brief(study: Study, place: string) {
-  const near = openSitesIn(study, place);
+function brief(study: Study, area: Area) {
+  const near = openSitesIn(study, area);
   return {
     study_id: study.id, title: study.title, phase: study.phase, observational: study.observational,
-    ages: [study.minAge, study.maxAge], sex: study.sex, cities_recruiting: [...new Set(near.map((site) => site.city))].slice(0, 8),
+    ages: [study.minAge, study.maxAge], sex: study.sex, cities_recruiting: [...new Set(near.map((site) => cityName(site.city)))].slice(0, 8),
   };
 }
 
@@ -115,7 +117,7 @@ export function createTools(registry: Registry): ToolSource {
       try {
         const result = await registry.search(query, signal);
         setStage({ stage: { view: 'results' }, result, active: null });
-        return { total: result.total, shown: result.studies.map((study) => brief(study, query.place)) };
+        return { total: result.total, shown: result.studies.map((study) => brief(study, query)) };
       } catch (error) {
         setStage({ stage: { view: 'failed', query } });
         throw error;
@@ -125,7 +127,7 @@ export function createTools(registry: Registry): ToolSource {
       const study = await registry.getStudy(String(args.study_id), signal);
       setStage({ stage: { view: 'study', id: study.id }, active: null });
       return {
-        ...brief(study, ''),
+        ...brief(study, { place: '' }),
         record: study.sections.map((section) => ({
           section: section.title, blocks: section.blocks.map((block) => block.text),
         })),

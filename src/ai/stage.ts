@@ -7,6 +7,7 @@ import type { SearchQuery, SearchResult } from '../registry/types.ts';
 
 export type Stage =
   | { view: 'home' }
+  | { view: 'map' }
   | { view: 'searching'; query: SearchQuery }
   | { view: 'failed'; query: SearchQuery }
   | { view: 'results' }
